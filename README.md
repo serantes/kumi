@@ -9,7 +9,8 @@ interface uses Qt Quick and KDE Kirigami.
 - The Qt Quick Controls and KDE Kirigami 6 QML modules and the
   `org.kde.desktop` style, installed using the system package manager. They
   must be compatible with the Qt version used by PySide6.
-- Bash to run configured commands. Desktop notifications require `notify-send`
+- Bash to run configured commands, and `setsid` (util-linux) to stop the
+  processes they start. Desktop notifications require `notify-send`
   (libnotify) with action support and a freedesktop.org-compatible
   notification service.
 

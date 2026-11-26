@@ -117,6 +117,41 @@ class ProcessDialogTests(unittest.TestCase):
         click_outside()
         self.wait_until(lambda: not self.dialog.property("opened"))
 
+    def assert_child_stopped_by(self, stop):
+        """Start a command with a child, call ``stop`` and check the child."""
+        pid_file = Path(self.temp_dir.name) / "child.pid"
+        self.runner.start_command_with_args(
+            "test", f"sleep 30 & echo $! > '{pid_file}'; wait", "", False
+        )
+        self.wait_until(
+            lambda: pid_file.exists() and bool(pid_file.read_text().strip())
+        )
+        child = Path(f"/proc/{int(pid_file.read_text())}/stat")
+
+        def is_stopped():
+            """Return whether the child ended or is a zombie."""
+            try:
+                status = child.read_bytes()
+            except OSError:
+                return True
+            return status.rpartition(b")")[2].split()[0] == b"Z"
+
+        self.assertFalse(is_stopped())
+        stop()
+        self.wait_until(is_stopped)
+
+    def test_abort_stops_child_processes(self):
+        """Stop the processes started by the command on Abort."""
+        self.assert_child_stopped_by(self.button.clicked.emit)
+
+    def test_new_command_stops_previous_child_processes(self):
+        """Stop the previous command completely before starting another."""
+        self.assert_child_stopped_by(
+            lambda: self.runner.start_command_with_args(
+                "next", "true", "", False
+            )
+        )
+
     def test_button_changes_to_close_on_success(self):
         """Replace Abort with Close after successful execution."""
         QMetaObject.invokeMethod(self.dialog, "open")

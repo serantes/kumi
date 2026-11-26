@@ -86,9 +86,17 @@ command stops the previous one; detached commands are independent. If a
 supervised command fails, its output window opens even when **Show Output**
 is disabled. In that window:
 
-- **Abort** stops the running process; after it ends, the button becomes
-  **Close**.
+- **Abort** stops the command and the processes it started; after it ends, the
+  button becomes **Close**.
 - **Save Log** saves the displayed output to a text file.
+
+Starting another supervised command stops the previous one in the same way.
+Each supervised command runs in its own session, created with `setsid` (from
+util-linux), and Kumi finds its processes through `/proc`. A process that
+creates a new session, such as a daemon or one started with `setsid`, keeps
+running, as do services started on its behalf by other programs. Without
+`setsid`, only the main Bash process is stopped. Stopping is immediate
+(`SIGKILL`), so commands cannot clean up.
 
 While the command is running, clicking outside the output window or pressing
 Escape does not close it. After the command ends, you can close it by clicking

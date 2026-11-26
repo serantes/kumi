@@ -31,6 +31,7 @@ from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 
 from kumi import __version__
+from kumi.processes import kill_session, session_command
 
 
 def _clean_old_temp_logs() -> None:
@@ -124,7 +125,7 @@ class ProcessRunner(QObject):
             return
 
         if self._process.state() != QProcess.NotRunning:
-            self._process.kill()
+            self._stop_process()
             if not self._process.waitForFinished(3000):
                 self.notificationError.emit(
                     "Could not stop the previous command."
@@ -140,14 +141,21 @@ class ProcessRunner(QObject):
 
         self._process.setStandardInputFile(os.devnull)
         self.outputReceived.emit(f"$ {expanded_command}\n")
-        self._process.start("/bin/bash", ["-c", expanded_command])
+        self._process.start(
+            *session_command("/bin/bash", ["-c", expanded_command])
+        )
 
     @Slot()
     def terminate_process(self) -> None:
-        """Terminate the running subprocess."""
+        """Stop the running command and the processes it started."""
         if self._process.state() != QProcess.NotRunning:
-            self._process.kill()
+            self._stop_process()
             self.outputReceived.emit("\n[Process cancelled by user]\n")
+
+    def _stop_process(self) -> None:
+        """Kill the supervised command's session and its main process."""
+        kill_session(int(self._process.processId()))
+        self._process.kill()
 
     @Slot(str, str, result=bool)
     def save_text_to_file(self, file_url: str, text: str) -> bool:
