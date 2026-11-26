@@ -104,7 +104,10 @@ class ProcessRunner(QObject):
         detached: bool = False,
         notify: bool = False,
     ) -> None:
-        """Run a command through Bash after expanding paths and variables.
+        """Run a command through Bash.
+
+        The command text is passed unchanged, so only Bash expands paths and
+        variables, following its quoting rules.
 
         ``detached`` launches without supervision; ``notify`` requests a
         completion notification for supervised commands. Starting another
@@ -114,11 +117,9 @@ class ProcessRunner(QObject):
         if not raw_command:
             return
 
-        expanded_command = os.path.expanduser(os.path.expandvars(raw_command))
-
         if detached:
-            QProcess.startDetached("/bin/bash", ["-c", expanded_command])
-            self.outputReceived.emit(f"$ {expanded_command} (Detached)\n")
+            QProcess.startDetached("/bin/bash", ["-c", raw_command])
+            self.outputReceived.emit(f"$ {raw_command} (Detached)\n")
             self.processFinished.emit(
                 0, "\n[Process launched in detached mode]\n"
             )
@@ -140,9 +141,9 @@ class ProcessRunner(QObject):
         self._notify_on_finish = notify
 
         self._process.setStandardInputFile(os.devnull)
-        self.outputReceived.emit(f"$ {expanded_command}\n")
+        self.outputReceived.emit(f"$ {raw_command}\n")
         self._process.start(
-            *session_command("/bin/bash", ["-c", expanded_command])
+            *session_command("/bin/bash", ["-c", raw_command])
         )
 
     @Slot()

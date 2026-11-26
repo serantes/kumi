@@ -152,6 +152,19 @@ class ProcessDialogTests(unittest.TestCase):
             )
         )
 
+    def test_only_bash_expands_variables(self):
+        """Never run the contents of a variable as shell code."""
+        output = []
+        self.runner.outputReceived.connect(output.append)
+        with patch.dict(os.environ, {"KUMI_TEST": "a; echo INJECTED"}):
+            self.runner.start_command_with_args(
+                "test", "echo $KUMI_TEST; echo '$KUMI_TEST'", "", False
+            )
+            self.wait_until(lambda: not self.runner.running)
+        text = "".join(output)
+        self.assertIn("$ echo $KUMI_TEST; echo '$KUMI_TEST'\n", text)
+        self.assertIn("a; echo INJECTED\n$KUMI_TEST\n", text)
+
     def test_button_changes_to_close_on_success(self):
         """Replace Abort with Close after successful execution."""
         QMetaObject.invokeMethod(self.dialog, "open")

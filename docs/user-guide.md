@@ -76,10 +76,16 @@ field searches action names and descriptions across configured sections and
 submenus, regardless of the current section. Clear the search field to return
 to the current list.
 
-Kumi combines the command and arguments, expands user paths and environment
-variables, and runs the result through Bash. Shell syntax is therefore
-interpreted: only run commands you trust, and quote arguments as needed.
-Supervised commands receive no interactive standard input.
+Kumi combines the command and arguments and passes the text unchanged to Bash.
+Only Bash expands paths such as `~` and variables such as `$HOME`, following
+its quoting rules: for example, variables inside single quotes or escaped with
+a backslash are not expanded. The contents of an expanded variable are not
+parsed again as shell operators. Unquoted values are still subject to word
+splitting and filename expansion, so write `"$VARIABLE"` to keep a value as a
+single argument. The output window shows the command before expansion. Shell
+syntax is interpreted, and commands such as `eval` can run text as code: only
+run commands you trust. Supervised commands receive no interactive standard
+input.
 
 Only one supervised command runs at a time. Starting another supervised
 command stops the previous one; detached commands are independent. If a
