@@ -75,6 +75,7 @@ class ProcessRunner(QObject):
         self._output_buffer = ""
         self._last_log_path = ""
         self._notify_on_finish = False
+        self._replacing = False
         self._notification_processes: set[QProcess] = set()
 
         app = QCoreApplication.instance()
@@ -125,13 +126,22 @@ class ProcessRunner(QObject):
             )
             return
 
+        replaced_name = None
         if self._process.state() != QProcess.NotRunning:
-            self._stop_process()
-            if not self._process.waitForFinished(3000):
+            # The interface already shows the new command, so keep the
+            # final messages of the previous one away from it.
+            self._replacing = True
+            try:
+                self._stop_process()
+                stopped = self._process.waitForFinished(3000)
+            finally:
+                self._replacing = False
+            if not stopped:
                 self.notificationError.emit(
                     "Could not stop the previous command."
                 )
                 return
+            replaced_name = self._last_name
 
         self._last_name = name
         self._last_base_command = base_command
@@ -141,6 +151,8 @@ class ProcessRunner(QObject):
         self._notify_on_finish = notify
 
         self._process.setStandardInputFile(os.devnull)
+        if replaced_name is not None:
+            self._emit_output(f"[Previous command stopped: {replaced_name}]\n")
         self.outputReceived.emit(f"$ {raw_command}\n")
         self._process.start(
             *session_command("/bin/bash", ["-c", raw_command])
@@ -152,6 +164,11 @@ class ProcessRunner(QObject):
         if self._process.state() != QProcess.NotRunning:
             self._stop_process()
             self.outputReceived.emit("\n[Process cancelled by user]\n")
+
+    def _emit_output(self, text: str) -> None:
+        """Send ``text`` to the interface unless it is being replaced."""
+        if not self._replacing:
+            self.outputReceived.emit(text)
 
     def _stop_process(self) -> None:
         """Kill the supervised command's session and its main process."""
@@ -182,7 +199,7 @@ class ProcessRunner(QObject):
             QProcess.UnknownError: "Unknown process execution error.",
         }
         msg = error_messages.get(error, "Process error.")
-        self.outputReceived.emit(f"\n[Error: {msg}]\n")
+        self._emit_output(f"\n[Error: {msg}]\n")
         if error == QProcess.FailedToStart:
             self.processFinished.emit(-1, f"\n[Execution aborted: {msg}]\n")
             if self._notify_on_finish:
@@ -196,7 +213,7 @@ class ProcessRunner(QObject):
             .decode("utf-8", errors="replace")
         )
         self._output_buffer += data
-        self.outputReceived.emit(data)
+        self._emit_output(data)
 
     def _handle_stderr(self) -> None:
         """Handle standard error reading from the active process."""
@@ -206,15 +223,16 @@ class ProcessRunner(QObject):
             .decode("utf-8", errors="replace")
         )
         self._output_buffer += data
-        self.outputReceived.emit(data)
+        self._emit_output(data)
 
     def _handle_finished(
         self, exit_code: int, exit_status: QProcess.ExitStatus
     ) -> None:
         """Handle process termination and dispatch desktop notifications."""
         status_msg = f"\n[Process finished with exit code {exit_code}]\n"
-        self.outputReceived.emit(status_msg)
-        self.processFinished.emit(exit_code, status_msg)
+        if not self._replacing:
+            self.outputReceived.emit(status_msg)
+            self.processFinished.emit(exit_code, status_msg)
 
         if exit_code != 0 and self._output_buffer.strip():
             try:

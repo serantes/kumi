@@ -97,6 +97,9 @@ is disabled. In that window:
 - **Save Log** saves the displayed output to a text file.
 
 Starting another supervised command stops the previous one in the same way.
+The output window then notes which command was stopped and shows only the new
+one; the stopped command still sends its notification if **Notify** is
+enabled.
 Each supervised command runs in its own session, created with `setsid` (from
 util-linux), and Kumi finds its processes through `/proc`. A process that
 creates a new session, such as a daemon or one started with `setsid`, keeps

@@ -299,6 +299,40 @@ class ProcessDialogTests(unittest.TestCase):
         self.assertEqual(field.property("text"), "base")
         self.assertEqual(self.editor_names(), ["base"])
 
+    def test_replaced_command_does_not_affect_the_new_one(self):
+        """Report only the new command to the interface after replacing one.
+
+        The replaced command still sends its requested notification.
+        """
+        output = []
+        finished = []
+        self.runner.outputReceived.connect(output.append)
+        self.runner.processFinished.connect(
+            lambda *args: finished.append(args)
+        )
+        with patch.object(self.runner, "_send_notification") as notify:
+            self.runner.start_command_with_args(
+                "old", "exec sleep 30", "", False, True
+            )
+            self.wait_until(
+                lambda: self.runner._process.state() == QProcess.Running
+            )
+            output.clear()
+            self.runner.start_command_with_args(
+                "new", "echo new-output", "", False, False
+            )
+            self.wait_until(lambda: not self.runner.running)
+            QTest.qWait(100)
+
+        self.assertEqual([code for code, _ in finished], [0])
+        text = "".join(output)
+        self.assertIn("[Previous command stopped: old]\n", text)
+        self.assertIn("new-output\n", text)
+        self.assertNotIn("[Error:", text)
+        self.assertEqual(text.count("[Process finished"), 1)
+        notify.assert_called_once()
+        self.assertNotEqual(notify.call_args.args[0], 0)
+
     def test_button_changes_to_close_on_success(self):
         """Replace Abort with Close after successful execution."""
         QMetaObject.invokeMethod(self.dialog, "open")
