@@ -165,6 +165,88 @@ class ProcessDialogTests(unittest.TestCase):
         self.assertIn("$ echo $KUMI_TEST; echo '$KUMI_TEST'\n", text)
         self.assertIn("a; echo INJECTED\n$KUMI_TEST\n", text)
 
+    def test_saving_includes_the_field_being_edited(self):
+        """Save typed text with Ctrl+S or the button, keeping the focus."""
+        self.backend.save_configuration_json(
+            json.dumps(
+                {
+                    "sections": [
+                        {
+                            "title": "Test",
+                            "items": [
+                                {
+                                    "name": "Old",
+                                    "command": "true",
+                                    "type": "action",
+                                }
+                            ],
+                        }
+                    ]
+                }
+            )
+        )
+
+        def find_button(text):
+            """Return the button with ``text``, or ``None``."""
+            return next(
+                (
+                    obj
+                    for obj in self.window.findChildren(QObject)
+                    if obj.property("text") == text and hasattr(obj, "clicked")
+                ),
+                None,
+            )
+
+        def find_field(item, text):
+            """Find a visible text field by content in the visual tree."""
+            if (
+                item.property("placeholderText") == "Label"
+                and item.property("text") == text
+                and item.isVisible()
+            ):
+                return item
+            for child in item.childItems():
+                found = find_field(child, text)
+                if found:
+                    return found
+            return None
+
+        self.wait_until(lambda: find_button("Settings") is not None)
+        find_button("Settings").clicked.emit()
+        self.wait_until(lambda: find_button("Open Menu Editor") is not None)
+        find_button("Open Menu Editor").clicked.emit()
+        # Let the editor settle: a field found as soon as it appears may be
+        # destroyed shortly afterwards.
+        QTest.qWait(1000)
+        self.wait_until(
+            lambda: find_field(self.window.contentItem(), "Old") is not None
+        )
+        field = find_field(self.window.contentItem(), "Old")
+        self.window.requestActivate()
+        field.forceActiveFocus()
+        self.wait_until(lambda: field.hasActiveFocus())
+
+        def save_with_shortcut():
+            """Press Ctrl+S."""
+            QTest.keyClick(self.window, Qt.Key_S, Qt.ControlModifier)
+
+        def save_with_button():
+            """Activate the save button."""
+            find_button("Save All Changes").clicked.emit()
+
+        for name, save in (
+            ("Shortcut", save_with_shortcut),
+            ("Button", save_with_button),
+        ):
+            with self.subTest(name):
+                field.setProperty("text", name)
+                save()
+                self.wait_until(
+                    lambda: self.backend.sections[0]["items"][0]["name"]
+                    == name
+                )
+                self.wait_until(lambda: field.hasActiveFocus())
+
     def test_button_changes_to_close_on_success(self):
         """Replace Abort with Close after successful execution."""
         QMetaObject.invokeMethod(self.dialog, "open")

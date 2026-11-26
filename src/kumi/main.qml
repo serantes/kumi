@@ -1008,6 +1008,20 @@ Kirigami.ApplicationWindow {
                 return editorNavIndices.length === 0 ? activeNode.title : activeNode.name
             }
 
+            function saveChanges() {
+                // Text fields apply their value when they lose focus, so
+                // release it before saving and restore it afterwards.
+                var focused = root.activeFocusItem
+                if (focused) focused.focus = false
+
+                var payload = { "sections": root.masterEditableConfig }
+                if (backend.save_configuration_json(JSON.stringify(payload, null, 4))) {
+                    root.showPassiveNotification("Configuration saved successfully", "short")
+                }
+
+                if (focused) focused.forceActiveFocus()
+            }
+
             // Editor keyboard shortcuts.
             Shortcut {
                 sequence: "Ctrl+Return"
@@ -1156,12 +1170,7 @@ Kirigami.ApplicationWindow {
             Shortcut {
                 sequence: "Ctrl+S"
                 enabled: root.isEditorView
-                onActivated: {
-                    var payload = { "sections": root.masterEditableConfig }
-                    if (backend.save_configuration_json(JSON.stringify(payload, null, 4))) {
-                        root.showPassiveNotification("Configuration saved successfully", "short")
-                    }
-                }
+                onActivated: editorPage.saveChanges()
             }
 
             header: ToolBar {
@@ -1196,12 +1205,7 @@ Kirigami.ApplicationWindow {
                         icon.name: "document-save"
                         highlighted: true
                         focusPolicy: Qt.NoFocus
-                        onClicked: {
-                            var payload = { "sections": root.masterEditableConfig }
-                            if (backend.save_configuration_json(JSON.stringify(payload, null, 4))) {
-                                root.showPassiveNotification("Configuration saved successfully", "short")
-                            }
-                        }
+                        onClicked: editorPage.saveChanges()
                     }
                 }
             }
