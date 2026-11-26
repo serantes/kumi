@@ -333,6 +333,40 @@ class ProcessDialogTests(unittest.TestCase):
         notify.assert_called_once()
         self.assertNotEqual(notify.call_args.args[0], 0)
 
+    def test_detached_launch_leaves_running_command_untouched(self):
+        """Add no output or completion while another command runs."""
+        self.runner.start_command_with_args("test", "exec sleep 30", "", False)
+        self.wait_until(
+            lambda: self.runner._process.state() == QProcess.Running
+        )
+        output = []
+        finished = []
+        self.runner.outputReceived.connect(output.append)
+        self.runner.processFinished.connect(
+            lambda *args: finished.append(args)
+        )
+        self.runner.start_command_with_args("detached", "true", "", True)
+        QTest.qWait(100)
+        self.assertEqual(finished, [])
+        self.assertEqual(output, [])
+        self.assertTrue(self.runner.running)
+
+    def test_detached_launch_reports_success_or_failure(self):
+        """Announce a detached launch only if the process started."""
+        launched = []
+        errors = []
+        self.runner.detachedLaunched.connect(launched.append)
+        self.runner.notificationError.connect(errors.append)
+        for started in (True, False):
+            with patch.object(
+                QProcess, "startDetached", return_value=(started, 0)
+            ):
+                self.runner.start_command_with_args(
+                    str(started), "true", "", True
+                )
+        self.assertEqual(launched, ["True"])
+        self.assertEqual(errors, ["Could not launch: False"])
+
     def test_button_changes_to_close_on_success(self):
         """Replace Abort with Close after successful execution."""
         QMetaObject.invokeMethod(self.dialog, "open")

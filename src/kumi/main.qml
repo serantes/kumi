@@ -342,6 +342,9 @@ Kirigami.ApplicationWindow {
             console.error(message)
             root.showPassiveNotification(message, "long")
         }
+        function onDetachedLaunched(name) {
+            root.showPassiveNotification("Launched: " + name, "short")
+        }
         function onOutputReceived(data) {
             terminalOutput.text += data
             terminalOutput.cursorPosition = terminalOutput.length

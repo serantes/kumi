@@ -60,7 +60,9 @@ return to the parent level. Submenus can contain items and other submenus.
 - **Show Output**: open a window showing standard output and standard error
   while the command runs.
 - **Run Detached**: launch the command independently, without monitoring its
-  completion or collecting its output.
+  completion or collecting its output. Kumi shows **Launched** when the shell
+  starts, or an error if it cannot start it. This does not mean that the
+  command succeeded. A running supervised command's output is not affected.
 - **Shortcut 1** through **Shortcut 9**: assign a keyboard shortcut to the
   item. Choose **No shortcut** to remove the assignment.
 

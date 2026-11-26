@@ -63,6 +63,7 @@ class ProcessRunner(QObject):
     outputReceived = Signal(str)
     processFinished = Signal(int, str)
     runningChanged = Signal()
+    detachedLaunched = Signal(str)
     notificationError = Signal(str)
 
     def __init__(self, parent: QObject = None) -> None:
@@ -119,11 +120,13 @@ class ProcessRunner(QObject):
             return
 
         if detached:
-            QProcess.startDetached("/bin/bash", ["-c", raw_command])
-            self.outputReceived.emit(f"$ {raw_command} (Detached)\n")
-            self.processFinished.emit(
-                0, "\n[Process launched in detached mode]\n"
+            started, _ = QProcess.startDetached(
+                "/bin/bash", ["-c", raw_command]
             )
+            if started:
+                self.detachedLaunched.emit(name)
+            else:
+                self.notificationError.emit(f"Could not launch: {name}")
             return
 
         replaced_name = None
