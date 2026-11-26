@@ -64,7 +64,8 @@ return to the parent level. Submenus can contain items and other submenus.
   starts, or an error if it cannot start it. This does not mean that the
   command succeeded. A running supervised command's output is not affected.
 - **Shortcut 1** through **Shortcut 9**: assign a keyboard shortcut to the
-  item. Choose **No shortcut** to remove the assignment.
+  item. Choose **No shortcut** to remove the assignment. Changes take effect
+  when you save the menu. Give each number to only one item.
 
 New items have these switches disabled. **Notify** and **Run Detached** cannot
 both be enabled; enabling one disables the other. For older items without a

@@ -367,6 +367,82 @@ class ProcessDialogTests(unittest.TestCase):
         self.assertEqual(launched, ["True"])
         self.assertEqual(errors, ["Could not launch: False"])
 
+    def test_shortcut_is_assigned_to_the_selected_action(self):
+        """Store the chosen shortcut in the action that owns the selector."""
+        self.open_editor(["first", "second", "third"])
+
+        def selectors(item):
+            """Return the visible shortcut selectors below ``item``."""
+            if item.isVisible() and item.property("displayText") == (
+                "No shortcut"
+            ):
+                return [item]
+            return [
+                found
+                for child in item.childItems()
+                for found in selectors(child)
+            ]
+
+        self.wait_until(
+            lambda: len(selectors(self.window.contentItem())) == 3
+        )
+        first = min(
+            selectors(self.window.contentItem()),
+            key=lambda item: item.mapToScene(QPointF()).y(),
+        )
+        first.setProperty("currentIndex", 2)
+        first.activated.emit(2)
+
+        config = self.window.property("masterEditableConfig").toVariant()
+        self.assertEqual(
+            [item.get("shortcut", 0) for item in config[0]["items"]],
+            [2, 0, 0],
+        )
+
+    def test_saved_shortcuts_run_without_restarting(self):
+        """Run the assigned action and follow later reassignments."""
+        self.window.requestActivate()
+
+        def assign(number):
+            """Save one action using the shortcut ``number``."""
+            item = {
+                "name": "Command",
+                "command": "true",
+                "type": "action",
+                "notify": False,
+                "shortcut": number,
+            }
+            self.backend.save_configuration_json(
+                json.dumps(
+                    {"sections": [{"title": "Test", "items": [item]}]}
+                )
+            )
+            QTest.qWait(100)
+
+        def press(key):
+            """Press Ctrl+Shift and ``key``."""
+            QTest.keyClick(
+                self.window,
+                key,
+                Qt.ControlModifier | Qt.ShiftModifier,
+            )
+            QTest.qWait(300)
+
+        def executions():
+            """Return the number of recorded executions."""
+            return sum(
+                item["count"] for item in self.backend.get_execution_stats()
+            )
+
+        assign(1)
+        press(Qt.Key_1)
+        self.assertEqual(executions(), 1)
+        assign(2)
+        press(Qt.Key_1)
+        self.assertEqual(executions(), 1)
+        press(Qt.Key_2)
+        self.assertEqual(executions(), 2)
+
     def test_button_changes_to_close_on_success(self):
         """Replace Abort with Close after successful execution."""
         QMetaObject.invokeMethod(self.dialog, "open")

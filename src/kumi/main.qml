@@ -140,8 +140,10 @@ Kirigami.ApplicationWindow {
         }
     }
 
-    Repeater {
-        model: backend.get_shortcut_assignments()
+    // Shortcut is not an Item, so a Repeater cannot create it.
+    Instantiator {
+        // Reading backend.sections re-evaluates the list after each change.
+        model: backend.sections ? backend.get_shortcut_assignments() : []
         delegate: Shortcut {
             sequence: backend.shortcutModifier + "+" + modelData.shortcutId
             enabled: modelData.item !== null && modelData.item !== undefined && modelData.item.command !== undefined
@@ -1693,9 +1695,10 @@ Kirigami.ApplicationWindow {
                                             model: ["No shortcut", "Shortcut 1", "Shortcut 2", "Shortcut 3", "Shortcut 4", "Shortcut 5", "Shortcut 6", "Shortcut 7", "Shortcut 8", "Shortcut 9"]
                                             currentIndex: modelData.shortcut !== undefined && modelData.shortcut >= 1 && modelData.shortcut <= 9 ? modelData.shortcut : 0
                                             Layout.preferredWidth: 130
-                                            onActivated: {
+                                            // Name the argument so it does not hide the item's index.
+                                            onActivated: function(choice) {
                                                 if (editorPage.activeNode && editorPage.activeNode.items && editorPage.activeNode.items[index]) {
-                                                    editorPage.activeNode.items[index].shortcut = currentIndex
+                                                    editorPage.activeNode.items[index].shortcut = choice
                                                 }
                                             }
                                         }
