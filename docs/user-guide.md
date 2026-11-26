@@ -146,9 +146,9 @@ Select **Settings > View Analytics** to see execution counts and last execution
 times. Counts are recorded per command. **Reset Statistics** clears them without
 clearing Recent or the menu configuration.
 
-The path filter currently matches top-level section names. The **All** option
-and nested submenu paths may not show the expected results; select a top-level
-section to see its matching commands.
+The path filter shows every command with **All**, or the commands of a
+top-level section. Nested submenu paths may not show the expected results;
+select a top-level section to see its matching commands.
 
 ## Backups and data
 

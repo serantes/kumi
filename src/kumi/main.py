@@ -694,14 +694,17 @@ class LauncherBackend(QObject):
     def get_execution_stats(
         self, section_filter: str = "All"
     ) -> List[Dict[str, Any]]:
-        """Return execution statistics filtered by section and sorted."""
+        """Return execution statistics filtered by section and sorted.
+
+        An empty filter or ``"All"`` includes every command.
+        """
         stats_list = []
         for cmd, data in self._stats.items():
             assigned_section = self._find_command_section(cmd)
             item_copy = data.copy()
             item_copy["section"] = assigned_section
 
-            if section_filter == "All" or assigned_section == section_filter:
+            if section_filter in ("", "All", assigned_section):
                 stats_list.append(item_copy)
 
         stats_list.sort(key=lambda x: x.get("count", 0), reverse=True)
