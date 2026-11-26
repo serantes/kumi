@@ -1009,17 +1009,10 @@ Kirigami.ApplicationWindow {
             }
 
             function saveChanges() {
-                // Text fields apply their value when they lose focus, so
-                // release it before saving and restore it afterwards.
-                var focused = root.activeFocusItem
-                if (focused) focused.focus = false
-
                 var payload = { "sections": root.masterEditableConfig }
                 if (backend.save_configuration_json(JSON.stringify(payload, null, 4))) {
                     root.showPassiveNotification("Configuration saved successfully", "short")
                 }
-
-                if (focused) focused.forceActiveFocus()
             }
 
             // Editor keyboard shortcuts.
@@ -1327,11 +1320,9 @@ Kirigami.ApplicationWindow {
                                                 editorPage.isRightPanelFocused = false
                                             }
                                         }
-                                        onEditingFinished: {
-                                            if (text !== (modelData.title || "")) {
-                                                if (root.masterEditableConfig[index]) {
-                                                    root.masterEditableConfig[index].title = text
-                                                }
+                                        onTextEdited: {
+                                            if (root.masterEditableConfig[index]) {
+                                                root.masterEditableConfig[index].title = text
                                             }
                                         }
                                         Keys.onPressed: function(event) {
@@ -1546,11 +1537,9 @@ Kirigami.ApplicationWindow {
                                                     editorPage.isRightPanelFocused = true
                                                 }
                                             }
-                                            onEditingFinished: {
-                                                if (text !== (modelData.name || "")) {
-                                                    if (editorPage.activeNode && editorPage.activeNode.items && editorPage.activeNode.items[index]) {
-                                                        editorPage.activeNode.items[index].name = text
-                                                    }
+                                            onTextEdited: {
+                                                if (editorPage.activeNode && editorPage.activeNode.items && editorPage.activeNode.items[index]) {
+                                                    editorPage.activeNode.items[index].name = text
                                                 }
                                             }
                                             Keys.onPressed: function(event) {
@@ -1581,11 +1570,9 @@ Kirigami.ApplicationWindow {
                                                     editorPage.isRightPanelFocused = true
                                                 }
                                             }
-                                            onEditingFinished: {
-                                                if (text !== (modelData.command || "")) {
-                                                    if (editorPage.activeNode && editorPage.activeNode.items && editorPage.activeNode.items[index]) {
-                                                        editorPage.activeNode.items[index].command = text
-                                                    }
+                                            onTextEdited: {
+                                                if (editorPage.activeNode && editorPage.activeNode.items && editorPage.activeNode.items[index]) {
+                                                    editorPage.activeNode.items[index].command = text
                                                 }
                                             }
                                             Keys.onPressed: function(event) {
@@ -1610,11 +1597,9 @@ Kirigami.ApplicationWindow {
                                                     editorPage.isRightPanelFocused = true
                                                 }
                                             }
-                                            onEditingFinished: {
-                                                if (text !== (modelData.arguments || "")) {
-                                                    if (editorPage.activeNode && editorPage.activeNode.items && editorPage.activeNode.items[index]) {
-                                                        editorPage.activeNode.items[index].arguments = text
-                                                    }
+                                            onTextEdited: {
+                                                if (editorPage.activeNode && editorPage.activeNode.items && editorPage.activeNode.items[index]) {
+                                                    editorPage.activeNode.items[index].arguments = text
                                                 }
                                             }
                                             Keys.onPressed: function(event) {

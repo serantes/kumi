@@ -165,66 +165,76 @@ class ProcessDialogTests(unittest.TestCase):
         self.assertIn("$ echo $KUMI_TEST; echo '$KUMI_TEST'\n", text)
         self.assertIn("a; echo INJECTED\n$KUMI_TEST\n", text)
 
-    def test_saving_includes_the_field_being_edited(self):
-        """Save typed text with Ctrl+S or the button, keeping the focus."""
-        self.backend.save_configuration_json(
-            json.dumps(
-                {
-                    "sections": [
-                        {
-                            "title": "Test",
-                            "items": [
-                                {
-                                    "name": "Old",
-                                    "command": "true",
-                                    "type": "action",
-                                }
-                            ],
-                        }
-                    ]
-                }
-            )
+    def find_editor_button(self, text):
+        """Return the button with ``text``, or ``None``."""
+        return next(
+            (
+                obj
+                for obj in self.window.findChildren(QObject)
+                if obj.property("text") == text and hasattr(obj, "clicked")
+            ),
+            None,
         )
 
-        def find_button(text):
-            """Return the button with ``text``, or ``None``."""
-            return next(
-                (
-                    obj
-                    for obj in self.window.findChildren(QObject)
-                    if obj.property("text") == text and hasattr(obj, "clicked")
-                ),
-                None,
+    def find_visible(self, check, item=None):
+        """Return the first visible item that satisfies ``check``."""
+        item = item or self.window.contentItem()
+        if item.isVisible() and check(item):
+            return item
+        for child in item.childItems():
+            found = self.find_visible(check, child)
+            if found:
+                return found
+        return None
+
+    def open_editor(self, names):
+        """Open the menu editor with one action per name."""
+        items = [
+            {"name": name, "command": "true", "type": "action"}
+            for name in names
+        ]
+        self.backend.save_configuration_json(
+            json.dumps({"sections": [{"title": "Test", "items": items}]})
+        )
+        for text in ("Settings", "Open Menu Editor"):
+            self.wait_until(
+                lambda: self.find_editor_button(text) is not None
             )
-
-        def find_field(item, text):
-            """Find a visible text field by content in the visual tree."""
-            if (
-                item.property("placeholderText") == "Label"
-                and item.property("text") == text
-                and item.isVisible()
-            ):
-                return item
-            for child in item.childItems():
-                found = find_field(child, text)
-                if found:
-                    return found
-            return None
-
-        self.wait_until(lambda: find_button("Settings") is not None)
-        find_button("Settings").clicked.emit()
-        self.wait_until(lambda: find_button("Open Menu Editor") is not None)
-        find_button("Open Menu Editor").clicked.emit()
+            self.find_editor_button(text).clicked.emit()
         # Let the editor settle: a field found as soon as it appears may be
         # destroyed shortly afterwards.
         QTest.qWait(1000)
-        self.wait_until(
-            lambda: find_field(self.window.contentItem(), "Old") is not None
-        )
-        field = find_field(self.window.contentItem(), "Old")
         self.window.requestActivate()
+
+    def type_name(self, old, new):
+        """Replace the name ``old`` by typing ``new``, keeping the focus."""
+
+        def is_field(item):
+            """Match the name field that shows ``old``."""
+            return (
+                item.property("placeholderText") == "Label"
+                and item.property("text") == old
+            )
+
+        self.wait_until(lambda: self.find_visible(is_field) is not None)
+        field = self.find_visible(is_field)
         field.forceActiveFocus()
         self.wait_until(lambda: field.hasActiveFocus())
+        QMetaObject.invokeMethod(field, "selectAll")
+        for letter in new:
+            key = getattr(Qt.Key, f"Key_{letter.upper()}")
+            QTest.keyClick(self.window, key)
+        self.assertEqual(field.property("text"), new)
+        return field
+
+    def editor_names(self):
+        """Return the item names in the editor's working copy."""
+        config = self.window.property("masterEditableConfig").toVariant()
+        return [item["name"] for item in config[0]["items"]]
+
+    def test_saving_includes_the_field_being_edited(self):
+        """Save typed text with Ctrl+S or the button, keeping the focus."""
+        self.open_editor(["old"])
 
         def save_with_shortcut():
             """Press Ctrl+S."""
@@ -232,20 +242,62 @@ class ProcessDialogTests(unittest.TestCase):
 
         def save_with_button():
             """Activate the save button."""
-            find_button("Save All Changes").clicked.emit()
+            self.find_editor_button("Save All Changes").clicked.emit()
 
+        previous = "old"
         for name, save in (
-            ("Shortcut", save_with_shortcut),
-            ("Button", save_with_button),
+            ("shortcut", save_with_shortcut),
+            ("button", save_with_button),
         ):
             with self.subTest(name):
-                field.setProperty("text", name)
+                field = self.type_name(previous, name)
                 save()
                 self.wait_until(
                     lambda: self.backend.sections[0]["items"][0]["name"]
                     == name
                 )
-                self.wait_until(lambda: field.hasActiveFocus())
+                self.assertTrue(field.hasActiveFocus())
+                previous = name
+
+    def test_editor_actions_keep_the_typed_name(self):
+        """Keep text not yet confirmed when using other editor controls."""
+        self.open_editor(["first", "second"])
+
+        def add_item():
+            """Activate the button that adds an item."""
+            self.find_editor_button("Add Item").clicked.emit()
+
+        def move_item():
+            """Move the edited item down."""
+            QTest.keyClick(self.window, Qt.Key_Down, Qt.ControlModifier)
+
+        def toggle_notify():
+            """Toggle a switch, which rebuilds the item list."""
+            switch = self.find_visible(
+                lambda item: item.objectName() == "notifySwitch"
+            )
+            QMetaObject.invokeMethod(switch, "click")
+
+        previous = "first"
+        for name, action in (
+            ("notify", toggle_notify),
+            ("moved", move_item),
+            ("added", add_item),
+        ):
+            with self.subTest(name):
+                self.type_name(previous, name)
+                action()
+                QTest.qWait(500)
+                self.assertIn(name, self.editor_names())
+                previous = name
+
+    def test_returning_to_the_original_text_is_applied(self):
+        """Keep the final text after editing back to the original value."""
+        self.open_editor(["base"])
+        field = self.type_name("base", "bases")
+        QTest.keyClick(self.window, Qt.Key.Key_Backspace)
+        self.assertEqual(field.property("text"), "base")
+        self.assertEqual(self.editor_names(), ["base"])
 
     def test_button_changes_to_close_on_success(self):
         """Replace Abort with Close after successful execution."""
