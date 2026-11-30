@@ -15,7 +15,15 @@ from PySide6.QtQuick import QQuickWindow
 from PySide6.QtTest import QTest
 
 from kumi import __version__
+from kumi.i18n import setup_qml_context
 from kumi.main import LauncherBackend, ProcessRunner
+
+# The assertions compare English text, so do not translate the interface.
+os.environ["LANGUAGE"] = "C"
+# Run without a display and with the KDE style unless the caller chose
+# otherwise, so the tests also work from an IDE.
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "org.kde.desktop")
 
 
 class ProcessDialogTests(unittest.TestCase):
@@ -36,6 +44,7 @@ class ProcessDialogTests(unittest.TestCase):
         )
         self.runner = ProcessRunner()
         self.engine = QQmlApplicationEngine()
+        setup_qml_context(self.engine)
         self.engine.rootContext().setContextProperty("backend", self.backend)
         self.engine.rootContext().setContextProperty(
             "processRunner", self.runner

@@ -23,6 +23,10 @@ be in `PATH`. Resources installed in a virtual environment do not automatically
 appear in the system menu. PySide6 installed from PyPI may use a different Qt
 version from your distribution's Qt/KDE packages.
 
+Kumi is displayed in the language configured on your system when a
+translation is available, and in English otherwise. Translating the interface
+requires the KDE Frameworks KI18n QML module, version 6.23 or later.
+
 Desktop notifications additionally require `notify-send` from libnotify, with
 action support, and a freedesktop.org-compatible notification service.
 

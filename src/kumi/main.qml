@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Kirigami.ApplicationWindow {
     id: root
@@ -104,7 +105,7 @@ Kirigami.ApplicationWindow {
                 processRunner.start_command_with_args(item.name, item.command, defaultArgs, true, false)
             } else {
                 terminalOutput.text = ""
-                runningCommandTitle.text = "Executing: " + item.name
+                runningCommandTitle.text = KI18n.i18nc("@info:progress %1 is an item name", "Executing: %1", item.name)
                 parentItemContext = item
 
                 if (Boolean(item.show_output)) {
@@ -119,7 +120,7 @@ Kirigami.ApplicationWindow {
     Dialog {
         id: configErrorDialog
         objectName: "configErrorDialog"
-        title: "Configuration Not Loaded"
+        title: KI18n.i18nc("@title:window", "Configuration Not Loaded")
         modal: true
         standardButtons: Dialog.Ok
         width: Math.min(root.width * 0.9, 500)
@@ -157,7 +158,7 @@ Kirigami.ApplicationWindow {
                         processRunner.start_command_with_args(item.name, item.command, defaultArgs, true, false)
                     } else {
                         terminalOutput.text = ""
-                        runningCommandTitle.text = "Executing: " + item.name
+                        runningCommandTitle.text = KI18n.i18nc("@info:progress %1 is an item name", "Executing: %1", item.name)
                         parentItemContext = item
 
                         if (Boolean(item.show_output)) {
@@ -173,7 +174,7 @@ Kirigami.ApplicationWindow {
 
     Dialog {
         id: iconPickerDialog
-        title: "Select System Icon"
+        title: KI18n.i18nc("@title:window", "Select System Icon")
         modal: true
         standardButtons: Dialog.Close
         width: 600
@@ -187,7 +188,7 @@ Kirigami.ApplicationWindow {
             Kirigami.SearchField {
                 id: iconSearchField
                 Layout.fillWidth: true
-                placeholderText: "Search icon..."
+                placeholderText: KI18n.i18nc("@info:placeholder", "Search icon…")
                 onTextChanged: {
                     iconGridView.model = backend.get_system_icons(text)
                 }
@@ -243,18 +244,18 @@ Kirigami.ApplicationWindow {
 
     FileDialog {
         id: exportConfigDialog
-        title: "Export Backup Configuration"
+        title: KI18n.i18nc("@title:window", "Export Backup Configuration")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "json"
-        nameFilters: ["JSON Files (*.json)"]
+        nameFilters: [KI18n.i18nc("@item:inlistbox file type", "JSON Files (*.json)")]
         onAccepted: backend.export_configuration(selectedFile)
     }
 
     FileDialog {
         id: importConfigDialog
-        title: "Import Backup Configuration"
+        title: KI18n.i18nc("@title:window", "Import Backup Configuration")
         fileMode: FileDialog.OpenFile
-        nameFilters: ["JSON Files (*.json)"]
+        nameFilters: [KI18n.i18nc("@item:inlistbox file type", "JSON Files (*.json)")]
         onAccepted: {
             if (backend.import_configuration(selectedFile)) {
                 root.masterEditableConfig = JSON.parse(JSON.stringify(backend.sections))
@@ -268,7 +269,7 @@ Kirigami.ApplicationWindow {
 
     Dialog {
         id: paramsDialog
-        title: "Execution Parameters"
+        title: KI18n.i18nc("@title:window", "Execution Parameters")
         modal: true
         standardButtons: Dialog.Ok | Dialog.Cancel
         width: 500
@@ -294,7 +295,7 @@ Kirigami.ApplicationWindow {
                     processRunner.start_command_with_args(pendingActionItem.name, pendingActionItem.command, selectedArgs, true, false)
                 } else {
                     terminalOutput.text = ""
-                    runningCommandTitle.text = "Executing: " + pendingActionItem.name
+                    runningCommandTitle.text = KI18n.i18nc("@info:progress %1 is an item name", "Executing: %1", pendingActionItem.name)
                     parentItemContext = pendingActionItem
 
                     if (Boolean(pendingActionItem.show_output)) {
@@ -310,14 +311,14 @@ Kirigami.ApplicationWindow {
             spacing: Kirigami.Units.mediumSpacing
 
             Label {
-                text: pendingActionItem ? "Configure arguments for: " + pendingActionItem.name : ""
+                text: pendingActionItem ? KI18n.i18nc("@label %1 is an item name", "Configure arguments for: %1", pendingActionItem.name) : ""
                 font.bold: true
                 Layout.fillWidth: true
             }
 
             Label {
                 visible: backend.showCommand
-                text: "Base command: " + (pendingActionItem ? pendingActionItem.command : "")
+                text: KI18n.i18nc("@label %1 is a shell command", "Base command: %1", pendingActionItem ? pendingActionItem.command : "")
                 opacity: 0.7
                 font.pointSize: Kirigami.Theme.smallFont.pointSize
                 Layout.fillWidth: true
@@ -325,7 +326,7 @@ Kirigami.ApplicationWindow {
             }
 
             Label {
-                text: "Custom arguments:"
+                text: KI18n.i18nc("@label:listbox", "Custom arguments:")
                 Layout.fillWidth: true
             }
 
@@ -345,7 +346,7 @@ Kirigami.ApplicationWindow {
             root.showPassiveNotification(message, "long")
         }
         function onDetachedLaunched(name) {
-            root.showPassiveNotification("Launched: " + name, "short")
+            root.showPassiveNotification(KI18n.i18nc("@info:status %1 is an item name", "Launched: %1", name), "short")
         }
         function onOutputReceived(data) {
             terminalOutput.text += data
@@ -357,13 +358,13 @@ Kirigami.ApplicationWindow {
             var explicitShow = parentItemContext && Boolean(parentItemContext.show_output)
 
             if (exitCode !== 0) {
-                runningCommandTitle.text = runningCommandTitle.text + " (Failed with exit code " + exitCode + ")"
+                runningCommandTitle.text = KI18n.i18nc("@info:status %1 is the running command, %2 the exit code", "%1 (Failed with exit code %2)", runningCommandTitle.text, exitCode)
                 if (!terminalDialog.opened) {
                     terminalDialog.open()
                 }
             } else {
-                runningCommandTitle.text = runningCommandTitle.text + " (Completed successfully)"
-                root.showPassiveNotification("Command completed successfully", "short")
+                runningCommandTitle.text = KI18n.i18nc("@info:status %1 is the running command", "%1 (Completed successfully)", runningCommandTitle.text)
+                root.showPassiveNotification(KI18n.i18nc("@info:status", "Command completed successfully"), "short")
                 if (!explicitShow && terminalDialog.opened) {
                     terminalDialog.close()
                 }
@@ -373,16 +374,16 @@ Kirigami.ApplicationWindow {
 
     FileDialog {
         id: saveFileDialog
-        title: "Save Console Output"
+        title: KI18n.i18nc("@title:window", "Save Console Output")
         fileMode: FileDialog.SaveFile
-        nameFilters: ["Text Files (*.txt)"]
+        nameFilters: [KI18n.i18nc("@item:inlistbox file type", "Text Files (*.txt)")]
         onAccepted: processRunner.save_text_to_file(selectedFile, terminalOutput.text)
     }
 
     Dialog {
         id: terminalDialog
         objectName: "terminalDialog"
-        title: "Live Process Output (STDOUT & STDERR)"
+        title: KI18n.i18nc("@title:window", "Live Process Output (STDOUT & STDERR)")
         modal: true
         closePolicy: processRunner.running ? Popup.NoAutoClose
                                            : Popup.CloseOnPressOutside | Popup.CloseOnEscape
@@ -396,7 +397,7 @@ Kirigami.ApplicationWindow {
         footer: DialogButtonBox {
             Button {
                 objectName: "processActionButton"
-                text: processRunner.running ? "Abort" : "Close"
+                text: processRunner.running ? KI18n.i18nc("@action:button", "Abort") : KI18n.i18nc("@action:button", "Close")
                 focusPolicy: Qt.NoFocus
                 DialogButtonBox.buttonRole: DialogButtonBox.ActionRole
                 onClicked: {
@@ -423,14 +424,14 @@ Kirigami.ApplicationWindow {
 
                 Label {
                     id: runningCommandTitle
-                    text: "Executing command..."
+                    text: KI18n.i18nc("@info:progress", "Executing command…")
                     font.bold: true
                     Layout.fillWidth: true
                     elide: Text.ElideMiddle
                 }
 
                 Button {
-                    text: "Save Log"
+                    text: KI18n.i18nc("@action:button", "Save Log")
                     icon.name: "document-save"
                     focusPolicy: Qt.NoFocus
                     onClicked: saveFileDialog.open()
@@ -460,7 +461,7 @@ Kirigami.ApplicationWindow {
 
     globalDrawer: Kirigami.GlobalDrawer {
         id: drawer
-        title: "Options"
+        title: KI18n.i18nc("@title", "Options")
         titleIcon: "applications-other"
         isMenu: false
         modal: false
@@ -472,7 +473,7 @@ Kirigami.ApplicationWindow {
 
             Kirigami.NavigationTabButton {
                 Layout.fillWidth: true
-                text: "Recent"
+                text: KI18n.i18nc("@title:tab", "Recent")
                 icon.name: "bookmarks"
                 enabled: !root.isEditorView
                 checked: root.currentSectionIndex === -1 && !root.isEditorView && !root.isAnalyticsView && !root.isSettingsView
@@ -482,7 +483,7 @@ Kirigami.ApplicationWindow {
                     root.isAnalyticsView = false
                     root.isSettingsView = false
                     root.navigateToPage(mainPageComponent, {
-                        pageTitle: "Recent",
+                        pageTitle: KI18n.i18nc("@title:tab", "Recent"),
                         menuItems: backend.favorites,
                         isFavoritesView: true
                     })
@@ -532,7 +533,7 @@ Kirigami.ApplicationWindow {
 
             Kirigami.NavigationTabButton {
                 Layout.fillWidth: true
-                text: "Settings"
+                text: KI18n.i18nc("@title:tab", "Settings")
                 icon.name: "preferences-system"
                 enabled: !root.isEditorView
                 checked: root.isSettingsView || root.isEditorView || root.isAnalyticsView
@@ -552,7 +553,7 @@ Kirigami.ApplicationWindow {
         }
         if (backend.favorites.length > 0) {
             root.navigateToPage(mainPageComponent, {
-                pageTitle: "Recent",
+                pageTitle: KI18n.i18nc("@title:tab", "Recent"),
                 menuItems: backend.favorites,
                 isFavoritesView: true
             })
@@ -569,7 +570,7 @@ Kirigami.ApplicationWindow {
     Component {
         id: settingsComponent
         Kirigami.ScrollablePage {
-            title: "Settings & Configuration"
+            title: KI18n.i18nc("@title", "Settings & Configuration")
 
             ColumnLayout {
                 spacing: Kirigami.Units.largeSpacing
@@ -583,7 +584,7 @@ Kirigami.ApplicationWindow {
                         Layout.margins: Kirigami.Units.mediumSpacing
 
                         Label {
-                            text: "Menu Management & Insights"
+                            text: KI18n.i18nc("@title:group", "Menu Management & Insights")
                             font.bold: true
                         }
 
@@ -592,7 +593,7 @@ Kirigami.ApplicationWindow {
                             Layout.fillWidth: true
 
                             Button {
-                                text: "Open Menu Editor"
+                                text: KI18n.i18nc("@action:button", "Open Menu Editor")
                                 icon.name: "configure"
                                 focusPolicy: Qt.NoFocus
                                 Layout.fillWidth: true
@@ -609,7 +610,7 @@ Kirigami.ApplicationWindow {
                             }
 
                             Button {
-                                text: "View Analytics"
+                                text: KI18n.i18nc("@action:button", "View Analytics")
                                 icon.name: "office-chart-bar"
                                 focusPolicy: Qt.NoFocus
                                 Layout.fillWidth: true
@@ -631,7 +632,7 @@ Kirigami.ApplicationWindow {
                         Layout.margins: Kirigami.Units.mediumSpacing
 
                         Label {
-                            text: "Execution & Display Options"
+                            text: KI18n.i18nc("@title:group", "Execution & Display Options")
                             font.bold: true
                         }
 
@@ -644,11 +645,11 @@ Kirigami.ApplicationWindow {
                                 spacing: 2
 
                                 Label {
-                                    text: "Always prompt for arguments before running"
+                                    text: KI18n.i18nc("@option:check", "Always prompt for arguments before running")
                                 }
 
                                 Label {
-                                    text: "Force the argument input dialog on every command (when off, only items with 'Ask Args' enabled in the editor will prompt)."
+                                    text: KI18n.i18nc("@info", "Force the argument input dialog on every command (when off, only items with “Ask Args” enabled in the editor will prompt).")
                                     opacity: 0.7
                                     font.pointSize: Kirigami.Theme.smallFont.pointSize
                                     wrapMode: Label.WordWrap
@@ -676,11 +677,11 @@ Kirigami.ApplicationWindow {
                                 spacing: 2
 
                                 Label {
-                                    text: "Show shell command under item title"
+                                    text: KI18n.i18nc("@option:check", "Show shell command under item title")
                                 }
 
                                 Label {
-                                    text: "Display the raw executable command string inside launcher cards (disabled by default)."
+                                    text: KI18n.i18nc("@info", "Display the raw executable command string inside launcher cards (disabled by default).")
                                     opacity: 0.7
                                     font.pointSize: Kirigami.Theme.smallFont.pointSize
                                     wrapMode: Label.WordWrap
@@ -706,12 +707,12 @@ Kirigami.ApplicationWindow {
                         Layout.margins: Kirigami.Units.mediumSpacing
 
                         Label {
-                            text: "Configuration Backup & Restore"
+                            text: KI18n.i18nc("@title:group", "Configuration Backup & Restore")
                             font.bold: true
                         }
 
                         Label {
-                            text: "Export your current menu layout and shortcut settings to a JSON file, or restore from a previous backup:"
+                            text: KI18n.i18nc("@info", "Export your current menu layout and shortcut settings to a JSON file, or restore from a previous backup:")
                             opacity: 0.7
                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                             wrapMode: Label.WordWrap
@@ -723,7 +724,7 @@ Kirigami.ApplicationWindow {
                             Layout.fillWidth: true
 
                             Button {
-                                text: "Export JSON Backup"
+                                text: KI18n.i18nc("@action:button", "Export JSON Backup")
                                 icon.name: "document-export"
                                 focusPolicy: Qt.NoFocus
                                 Layout.fillWidth: true
@@ -731,7 +732,7 @@ Kirigami.ApplicationWindow {
                             }
 
                             Button {
-                                text: "Import JSON Backup"
+                                text: KI18n.i18nc("@action:button", "Import JSON Backup")
                                 icon.name: "document-import"
                                 focusPolicy: Qt.NoFocus
                                 Layout.fillWidth: true
@@ -748,12 +749,12 @@ Kirigami.ApplicationWindow {
                         Layout.margins: Kirigami.Units.mediumSpacing
 
                         Label {
-                            text: "Global Shortcut Modifier (1 to 9):"
+                            text: KI18n.i18nc("@title:group", "Global Shortcut Modifier (1 to 9):")
                             font.bold: true
                         }
 
                         Label {
-                            text: "Select modifier keys to avoid desktop environment key collisions:"
+                            text: KI18n.i18nc("@info", "Select modifier keys to avoid desktop environment key collisions:")
                             opacity: 0.7
                             font.pointSize: Kirigami.Theme.smallFont.pointSize
                             wrapMode: Label.WordWrap
@@ -788,10 +789,10 @@ Kirigami.ApplicationWindow {
     Component {
         id: analyticsComponent
         Kirigami.ScrollablePage {
-            title: "Execution Statistics & Frequency"
+            title: KI18n.i18nc("@title", "Execution Statistics & Frequency")
 
             function getAvailableFilterPaths() {
-                var paths = ["All"]
+                var paths = [KI18n.i18nc("@item:inlistbox all paths", "All")]
                 function collect(items, prefix) {
                     if (!items) return
                     for (var i = 0; i < items.length; i++) {
@@ -817,7 +818,7 @@ Kirigami.ApplicationWindow {
                 spacing: Kirigami.Units.largeSpacing
 
                 Button {
-                    text: "Back to Settings"
+                    text: KI18n.i18nc("@action:button", "Back to Settings")
                     icon.name: "go-previous"
                     focusPolicy: Qt.NoFocus
                     onClicked: {
@@ -828,7 +829,7 @@ Kirigami.ApplicationWindow {
                 }
 
                 Label {
-                    text: "Filter by path:"
+                    text: KI18n.i18nc("@label:listbox", "Filter by path:")
                     font.bold: true
                 }
 
@@ -841,7 +842,7 @@ Kirigami.ApplicationWindow {
                 Item { Layout.fillWidth: true }
 
                 Button {
-                    text: "Reset Statistics"
+                    text: KI18n.i18nc("@action:button", "Reset Statistics")
                     icon.name: "edit-clear-history"
                     focusPolicy: Qt.NoFocus
                     onClicked: {
@@ -857,8 +858,8 @@ Kirigami.ApplicationWindow {
 
                 Repeater {
                     model: {
-                        var filterVal = sectionFilterCombo.currentText
-                        var query = filterVal === "All" ? "" : filterVal
+                        // The first entry stands for every path.
+                        var query = sectionFilterCombo.currentIndex > 0 ? sectionFilterCombo.currentText : ""
                         return backend.get_execution_stats(query)
                     }
 
@@ -898,7 +899,7 @@ Kirigami.ApplicationWindow {
 
                                     Label {
                                         visible: modelData.breadcrumb !== undefined && modelData.breadcrumb !== ""
-                                        text: "Path: " + modelData.breadcrumb
+                                        text: KI18n.i18nc("@label %1 is a menu path", "Path: %1", modelData.breadcrumb)
                                         opacity: 0.6
                                         font.pointSize: Kirigami.Theme.smallFont.pointSize - 1
                                         elide: Text.ElideRight
@@ -915,7 +916,7 @@ Kirigami.ApplicationWindow {
                                     }
 
                                     Label {
-                                        text: "Last executed: " + (modelData.last_executed || "N/A")
+                                        text: KI18n.i18nc("@label %1 is a date and time", "Last executed: %1", modelData.last_executed || KI18n.i18nc("@label not available", "N/A"))
                                         opacity: 0.5
                                         font.pointSize: Kirigami.Theme.smallFont.pointSize - 1
                                     }
@@ -926,7 +927,7 @@ Kirigami.ApplicationWindow {
                                     Layout.alignment: Qt.AlignRight
 
                                     Label {
-                                        text: modelData.count + " executions"
+                                        text: KI18n.i18ncp("@label", "%1 execution", "%1 executions", modelData.count)
                                         font.bold: true
                                         color: Kirigami.Theme.accentColor
                                         Layout.alignment: Qt.AlignRight
@@ -967,7 +968,7 @@ Kirigami.ApplicationWindow {
         id: visualEditorUnifiedComponent
         Kirigami.Page {
             id: editorPage
-            title: "Visual Menu Editor"
+            title: KI18n.i18nc("@title", "Visual Menu Editor")
             padding: 0
 
             property var editorNavIndices: []
@@ -1009,14 +1010,14 @@ Kirigami.ApplicationWindow {
 
             readonly property var activeNode: resolveNode(root.masterEditableConfig)
             readonly property string activeTitle: {
-                if (!activeNode) return "No Section Selected"
+                if (!activeNode) return KI18n.i18nc("@label", "No Section Selected")
                 return editorNavIndices.length === 0 ? activeNode.title : activeNode.name
             }
 
             function saveChanges() {
                 var payload = { "sections": root.masterEditableConfig }
                 if (backend.save_configuration_json(JSON.stringify(payload, null, 4))) {
-                    root.showPassiveNotification("Configuration saved successfully", "short")
+                    root.showPassiveNotification(KI18n.i18nc("@info:status", "Configuration saved successfully"), "short")
                 }
             }
 
@@ -1097,7 +1098,7 @@ Kirigami.ApplicationWindow {
                 onActivated: {
                     if (!editorPage.isRightPanelFocused && editorPage.editorNavIndices.length === 0) {
                         var list = JSON.parse(JSON.stringify(root.masterEditableConfig))
-                        list.push({ "title": "New Section", "icon": "folder", "items": [] })
+                        list.push({ "title": KI18n.i18nc("@item default name", "New Section"), "icon": "folder", "items": [] })
                         editorPage.focusNewSection = true
                         root.masterEditableConfig = list
                         root.selectedEditorSectionIndex = list.length - 1
@@ -1105,8 +1106,8 @@ Kirigami.ApplicationWindow {
                         editorPage.focusNewItem = true
                         editorPage.mutateCurrentItems(function(items) {
                             items.push({
-                                "name": "New Command",
-                                "description": "Description",
+                                "name": KI18n.i18nc("@item default name", "New Command"),
+                                "description": KI18n.i18nc("@item default description", "Description"),
                                 "icon": "application-x-executable",
                                 "type": "action",
                                 "command": "echo hello",
@@ -1131,7 +1132,7 @@ Kirigami.ApplicationWindow {
                     editorPage.focusNewItem = true
                     editorPage.mutateCurrentItems(function(items) {
                         items.push({
-                            "name": "New Submenu",
+                            "name": KI18n.i18nc("@item default name", "New Submenu"),
                             "icon": "folder",
                             "type": "submenu",
                             "items": []
@@ -1178,7 +1179,7 @@ Kirigami.ApplicationWindow {
                     spacing: Kirigami.Units.mediumSpacing
 
                     Button {
-                        text: "Back to Settings"
+                        text: KI18n.i18nc("@action:button", "Back to Settings")
                         icon.name: "go-previous"
                         focusPolicy: Qt.NoFocus
                         onClicked: {
@@ -1191,15 +1192,15 @@ Kirigami.ApplicationWindow {
 
                     Label {
                         text: editorPage.editorNavIndices.length === 0
-                              ? "Main Sections (Root)"
-                              : "Submenu: " + editorPage.activeTitle
+                              ? KI18n.i18nc("@label", "Main Sections (Root)")
+                              : KI18n.i18nc("@label %1 is a submenu name", "Submenu: %1", editorPage.activeTitle)
                         opacity: 0.7
                         Layout.fillWidth: true
                         elide: Text.ElideMiddle
                     }
 
                     Button {
-                        text: "Save All Changes"
+                        text: KI18n.i18nc("@action:button", "Save All Changes")
                         icon.name: "document-save"
                         highlighted: true
                         focusPolicy: Qt.NoFocus
@@ -1249,7 +1250,7 @@ Kirigami.ApplicationWindow {
                             Layout.fillWidth: true
                             Button {
                                 visible: editorPage.editorNavIndices.length > 0
-                                text: "Back"
+                                text: KI18n.i18nc("@action:button", "Back")
                                 icon.name: "go-previous"
                                 focusPolicy: Qt.NoFocus
                                 onClicked: {
@@ -1260,21 +1261,21 @@ Kirigami.ApplicationWindow {
                             }
                             Label {
                                 text: editorPage.editorNavIndices.length === 0
-                                      ? "Main Sections"
-                                      : "Current: " + editorPage.activeTitle
+                                      ? KI18n.i18nc("@title:group", "Main Sections")
+                                      : KI18n.i18nc("@label %1 is a submenu name", "Current: %1", editorPage.activeTitle)
                                 font.bold: true
                                 Layout.fillWidth: true
                                 elide: Text.ElideMiddle
                             }
                             Button {
                                 visible: editorPage.editorNavIndices.length === 0
-                                text: "Add Section"
+                                text: KI18n.i18nc("@action:button", "Add Section")
                                 icon.name: "list-add"
                                 focusPolicy: Qt.NoFocus
                                 onClicked: {
                                     editorPage.focusNewSection = true
                                     var list = JSON.parse(JSON.stringify(root.masterEditableConfig))
-                                    list.push({ "title": "New Section", "icon": "folder", "items": [] })
+                                    list.push({ "title": KI18n.i18nc("@item default name", "New Section"), "icon": "folder", "items": [] })
                                     root.masterEditableConfig = list
                                     root.selectedEditorSectionIndex = list.length - 1
                                 }
@@ -1411,7 +1412,7 @@ Kirigami.ApplicationWindow {
                                     opacity: 0.5
                                 }
                                 Label {
-                                    text: "Editing submenu contents.\nUse 'Back' to return to the parent level."
+                                    text: KI18n.i18nc("@info", "Editing submenu contents.\nUse “Back” to return to the parent level.")
                                     horizontalAlignment: Text.AlignHCenter
                                     opacity: 0.6
                                     wrapMode: Label.WordWrap
@@ -1442,10 +1443,10 @@ Kirigami.ApplicationWindow {
                             Layout.fillWidth: true
                             Label {
                                 text: {
-                                    if (!editorPage.activeNode) return "No Section Selected"
+                                    if (!editorPage.activeNode) return KI18n.i18nc("@label", "No Section Selected")
                                     return editorPage.editorNavIndices.length === 0
-                                           ? "Items in: " + editorPage.activeTitle
-                                           : "Items in Submenu: " + editorPage.activeTitle
+                                           ? KI18n.i18nc("@title:group %1 is a section name", "Items in: %1", editorPage.activeTitle)
+                                           : KI18n.i18nc("@title:group %1 is a submenu name", "Items in Submenu: %1", editorPage.activeTitle)
                                 }
                                 font.bold: true
                                 Layout.fillWidth: true
@@ -1453,7 +1454,7 @@ Kirigami.ApplicationWindow {
                             }
 
                             Button {
-                                text: "Add Submenu"
+                                text: KI18n.i18nc("@action:button", "Add Submenu")
                                 icon.name: "folder-new"
                                 enabled: editorPage.activeNode !== null
                                 focusPolicy: Qt.NoFocus
@@ -1461,7 +1462,7 @@ Kirigami.ApplicationWindow {
                                     editorPage.focusNewItem = true
                                     editorPage.mutateCurrentItems(function(items) {
                                         items.push({
-                                            "name": "New Submenu",
+                                            "name": KI18n.i18nc("@item default name", "New Submenu"),
                                             "icon": "folder",
                                             "type": "submenu",
                                             "items": []
@@ -1473,7 +1474,7 @@ Kirigami.ApplicationWindow {
                             }
 
                             Button {
-                                text: "Add Item"
+                                text: KI18n.i18nc("@action:button", "Add Item")
                                 icon.name: "list-add"
                                 enabled: editorPage.activeNode !== null
                                 focusPolicy: Qt.NoFocus
@@ -1481,8 +1482,8 @@ Kirigami.ApplicationWindow {
                                     editorPage.focusNewItem = true
                                     editorPage.mutateCurrentItems(function(items) {
                                         items.push({
-                                            "name": "New Command",
-                                            "description": "Description",
+                                            "name": KI18n.i18nc("@item default name", "New Command"),
+                                            "description": KI18n.i18nc("@item default description", "Description"),
                                             "icon": "application-x-executable",
                                             "type": "action",
                                             "command": "echo hello",
@@ -1526,7 +1527,7 @@ Kirigami.ApplicationWindow {
                                         TextField {
                                             id: itemNameField
                                             text: modelData.name || ""
-                                            placeholderText: "Label"
+                                            placeholderText: KI18n.i18nc("@info:placeholder", "Label")
                                             Layout.fillWidth: true
                                             Layout.horizontalStretchFactor: 2
                                             Component.onCompleted: {
@@ -1565,7 +1566,7 @@ Kirigami.ApplicationWindow {
                                         TextField {
                                             id: itemCommandField
                                             text: modelData.command || ""
-                                            placeholderText: "Shell Command"
+                                            placeholderText: KI18n.i18nc("@info:placeholder", "Shell Command")
                                             Layout.fillWidth: true
                                             Layout.horizontalStretchFactor: 1
                                             visible: modelData.type !== "submenu"
@@ -1592,7 +1593,7 @@ Kirigami.ApplicationWindow {
                                         TextField {
                                             id: itemArgsField
                                             text: modelData.arguments || ""
-                                            placeholderText: "Default Arguments"
+                                            placeholderText: KI18n.i18nc("@info:placeholder", "Default Arguments")
                                             Layout.fillWidth: true
                                             Layout.horizontalStretchFactor: 2
                                             visible: modelData.type !== "submenu"
@@ -1619,7 +1620,7 @@ Kirigami.ApplicationWindow {
 
                                         Button {
                                             visible: modelData.type === "submenu"
-                                            text: "Enter"
+                                            text: KI18n.i18nc("@action:button open a submenu", "Enter")
                                             icon.name: "go-next"
                                             focusPolicy: Qt.NoFocus
                                             onClicked: {
@@ -1636,7 +1637,7 @@ Kirigami.ApplicationWindow {
                                         spacing: Kirigami.Units.smallSpacing
 
                                         Switch {
-                                            text: "Notify"
+                                            text: KI18n.i18nc("@option:check", "Notify")
                                             objectName: "notifySwitch"
                                             visible: modelData.type !== "submenu"
                                             focusPolicy: Qt.NoFocus
@@ -1651,7 +1652,7 @@ Kirigami.ApplicationWindow {
                                         }
 
                                         Switch {
-                                            text: "Ask Args"
+                                            text: KI18n.i18nc("@option:check", "Ask Args")
                                             visible: modelData.type !== "submenu"
                                             focusPolicy: Qt.NoFocus
                                             checked: modelData.prompt_arguments !== undefined ? Boolean(modelData.prompt_arguments) : false
@@ -1663,7 +1664,7 @@ Kirigami.ApplicationWindow {
                                         }
 
                                         Switch {
-                                            text: "Show Output"
+                                            text: KI18n.i18nc("@option:check", "Show Output")
                                             visible: modelData.type !== "submenu"
                                             focusPolicy: Qt.NoFocus
                                             checked: modelData.show_output !== undefined ? Boolean(modelData.show_output) : false
@@ -1675,7 +1676,7 @@ Kirigami.ApplicationWindow {
                                         }
 
                                         Switch {
-                                            text: "Run Detached"
+                                            text: KI18n.i18nc("@option:check", "Run Detached")
                                             objectName: "detachedSwitch"
                                             visible: modelData.type !== "submenu"
                                             focusPolicy: Qt.NoFocus
@@ -1692,7 +1693,13 @@ Kirigami.ApplicationWindow {
                                         ComboBox {
                                             visible: modelData.type !== "submenu"
                                             focusPolicy: Qt.NoFocus
-                                            model: ["No shortcut", "Shortcut 1", "Shortcut 2", "Shortcut 3", "Shortcut 4", "Shortcut 5", "Shortcut 6", "Shortcut 7", "Shortcut 8", "Shortcut 9"]
+                                            model: {
+                                                var choices = [KI18n.i18nc("@item:inlistbox", "No shortcut")]
+                                                for (var n = 1; n <= 9; n++) {
+                                                    choices.push(KI18n.i18nc("@item:inlistbox %1 is a number from 1 to 9", "Shortcut %1", n))
+                                                }
+                                                return choices
+                                            }
                                             currentIndex: modelData.shortcut !== undefined && modelData.shortcut >= 1 && modelData.shortcut <= 9 ? modelData.shortcut : 0
                                             Layout.preferredWidth: 130
                                             // Name the argument so it does not hide the item's index.
@@ -1782,7 +1789,7 @@ Kirigami.ApplicationWindow {
                 Kirigami.SearchField {
                     id: searchField
                     Layout.fillWidth: true
-                    placeholderText: "Search..."
+                    placeholderText: KI18n.i18nc("@info:placeholder", "Search…")
                     onTextChanged: {
                         if (text.length > 0) {
                             searchResultsView.model = backend.search_items(text)
@@ -1819,7 +1826,7 @@ Kirigami.ApplicationWindow {
 
                     if (subPage.isSubmenuLevel) {
                         var backItem = {
-                            "name": "Go Back",
+                            "name": KI18n.i18nc("@action:button", "Go Back"),
                             "type": "back_virtual",
                             "icon": "go-previous"
                         }
@@ -1844,7 +1851,7 @@ Kirigami.ApplicationWindow {
                             Label {
                                 visible: modelData.type !== "back_virtual" && (modelData.type === "submenu" || backend.showCommand)
                                 text: modelData.type === "submenu"
-                                      ? "Submenu"
+                                      ? KI18n.i18nc("@label item type", "Submenu")
                                       : (modelData.arguments ? modelData.command + " " + modelData.arguments : modelData.command)
                                 opacity: 0.7
                                 font.pointSize: Kirigami.Theme.smallFont.pointSize
@@ -1853,7 +1860,7 @@ Kirigami.ApplicationWindow {
                             }
                         }
                         Button {
-                            text: modelData.type === "back_virtual" ? "Back" : (modelData.type === "submenu" ? "Open" : "Run")
+                            text: modelData.type === "back_virtual" ? KI18n.i18nc("@action:button", "Back") : (modelData.type === "submenu" ? KI18n.i18nc("@action:button", "Open") : KI18n.i18nc("@action:button", "Run"))
                             icon.name: modelData.type === "back_virtual" ? "go-previous" : (modelData.type === "submenu" ? "go-next" : "system-run")
                             focusPolicy: Qt.NoFocus
                             onClicked: handleItemActivation()
@@ -1862,9 +1869,9 @@ Kirigami.ApplicationWindow {
                             objectName: "removeRecentButton"
                             visible: subPage.isFavoritesView && modelData.type !== "back_virtual"
                             icon.name: "edit-delete"
-                            Accessible.name: "Remove from Recent"
+                            Accessible.name: KI18n.i18nc("@action:button", "Remove from Recent")
                             ToolTip.visible: hovered
-                            ToolTip.text: "Remove from Recent"
+                            ToolTip.text: KI18n.i18nc("@info:tooltip", "Remove from Recent")
                             onClicked: backend.remove_recent(
                                 modelData.name || "", modelData.command || "", modelData.arguments || ""
                             )
@@ -1917,7 +1924,7 @@ Kirigami.ApplicationWindow {
                         ColumnLayout {
                             Layout.fillWidth: true
                             Label { text: modelData.name; font.bold: true }
-                            Label { text: "Path: " + (modelData.breadcrumb || ""); opacity: 0.6 }
+                            Label { text: KI18n.i18nc("@label %1 is a menu path", "Path: %1", modelData.breadcrumb || ""); opacity: 0.6 }
                             Label {
                                 visible: backend.showCommand
                                 text: modelData.arguments ? modelData.command + " " + modelData.arguments : (modelData.command || "")
@@ -1928,7 +1935,7 @@ Kirigami.ApplicationWindow {
                             }
                         }
                         Button {
-                            text: "Run"
+                            text: KI18n.i18nc("@action:button", "Run")
                             icon.name: "system-run"
                             focusPolicy: Qt.NoFocus
                             onClicked: root.executeActionItem(modelData)

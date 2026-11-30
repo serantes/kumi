@@ -31,6 +31,7 @@ from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 
 from kumi import __version__
+from kumi.i18n import i18nc, setup_qml_context, use_source_catalogs
 from kumi.processes import kill_session, session_command
 
 
@@ -126,7 +127,10 @@ class ProcessRunner(QObject):
             if started:
                 self.detachedLaunched.emit(name)
             else:
-                self.notificationError.emit(f"Could not launch: {name}")
+                self.notificationError.emit(
+                    i18nc("@info:status %1 is an item name",
+                          "Could not launch: %1", name)
+                )
             return
 
         replaced_name = None
@@ -141,7 +145,8 @@ class ProcessRunner(QObject):
                 self._replacing = False
             if not stopped:
                 self.notificationError.emit(
-                    "Could not stop the previous command."
+                    i18nc("@info:status",
+                          "Could not stop the previous command.")
                 )
                 return
             replaced_name = self._last_name
@@ -155,7 +160,12 @@ class ProcessRunner(QObject):
 
         self._process.setStandardInputFile(os.devnull)
         if replaced_name is not None:
-            self._emit_output(f"[Previous command stopped: {replaced_name}]\n")
+            self._emit_output(
+                "["
+                + i18nc("@info:status %1 is an item name",
+                        "Previous command stopped: %1", replaced_name)
+                + "]\n"
+            )
         self.outputReceived.emit(f"$ {raw_command}\n")
         self._process.start(
             *session_command("/bin/bash", ["-c", raw_command])
@@ -166,7 +176,11 @@ class ProcessRunner(QObject):
         """Stop the running command and the processes it started."""
         if self._process.state() != QProcess.NotRunning:
             self._stop_process()
-            self.outputReceived.emit("\n[Process cancelled by user]\n")
+            self.outputReceived.emit(
+                "\n["
+                + i18nc("@info:status", "Process cancelled by user")
+                + "]\n"
+            )
 
     def _emit_output(self, text: str) -> None:
         """Send ``text`` to the interface unless it is being replaced."""
@@ -191,20 +205,38 @@ class ProcessRunner(QObject):
     def _handle_error(self, error: QProcess.ProcessError) -> None:
         """Report QProcess startup or runtime failures immediately."""
         error_messages = {
-            QProcess.FailedToStart: (
+            QProcess.FailedToStart: i18nc(
+                "@info:status",
                 "Failed to start (check file path, shebang, or +x "
-                "permissions)."
+                "permissions).",
             ),
-            QProcess.Crashed: "Process crashed unexpectedly.",
-            QProcess.Timedout: "Process timed out.",
-            QProcess.WriteError: "Write error to process.",
-            QProcess.ReadError: "Read error from process.",
-            QProcess.UnknownError: "Unknown process execution error.",
+            QProcess.Crashed: i18nc(
+                "@info:status", "Process crashed unexpectedly."
+            ),
+            QProcess.Timedout: i18nc("@info:status", "Process timed out."),
+            QProcess.WriteError: i18nc(
+                "@info:status", "Write error to process."
+            ),
+            QProcess.ReadError: i18nc(
+                "@info:status", "Read error from process."
+            ),
+            QProcess.UnknownError: i18nc(
+                "@info:status", "Unknown process execution error."
+            ),
         }
-        msg = error_messages.get(error, "Process error.")
-        self._emit_output(f"\n[Error: {msg}]\n")
+        msg = error_messages.get(
+            error, i18nc("@info:status", "Process error.")
+        )
+        self._emit_output(
+            "\n[" + i18nc("@info:status", "Error: %1", msg) + "]\n"
+        )
         if error == QProcess.FailedToStart:
-            self.processFinished.emit(-1, f"\n[Execution aborted: {msg}]\n")
+            self.processFinished.emit(
+                -1,
+                "\n["
+                + i18nc("@info:status", "Execution aborted: %1", msg)
+                + "]\n",
+            )
             if self._notify_on_finish:
                 self._send_notification(-1)
 
@@ -232,7 +264,12 @@ class ProcessRunner(QObject):
         self, exit_code: int, exit_status: QProcess.ExitStatus
     ) -> None:
         """Handle process termination and dispatch desktop notifications."""
-        status_msg = f"\n[Process finished with exit code {exit_code}]\n"
+        status_msg = (
+            "\n["
+            + i18nc("@info:status", "Process finished with exit code %1",
+                    exit_code)
+            + "]\n"
+        )
         if not self._replacing:
             self.outputReceived.emit(status_msg)
             self.processFinished.emit(exit_code, status_msg)
@@ -248,7 +285,8 @@ class ProcessRunner(QObject):
             except OSError as error:
                 self._last_log_path = ""
                 self.notificationError.emit(
-                    f"Could not save command log: {error}"
+                    i18nc("@info:status %1 is the error",
+                          "Could not save command log: %1", error)
                 )
 
         if self._notify_on_finish:
@@ -265,19 +303,24 @@ class ProcessRunner(QObject):
         extra_args = self._last_extra_args
         log_path = self._last_log_path
         title = (
-            f"Command completed: {name}"
+            i18nc("@title %1 is an item name", "Command completed: %1", name)
             if exit_code == 0
-            else f"Command failed: {name}"
+            else i18nc("@title %1 is an item name", "Command failed: %1", name)
         )
         args = [
             "--app-name=Kumi",
             f"--icon={'dialog-ok' if exit_code == 0 else 'dialog-error'}",
-            "--action=retry=Retry",
+            "--action=retry=" + i18nc("@action:button", "Retry"),
         ]
         if exit_code != 0 and log_path:
-            args.append("--action=view=View Log")
+            args.append("--action=view=" + i18nc("@action:button", "View Log"))
         args.extend(
-            ["--", title, f"Script finished with exit code {exit_code}."]
+            [
+                "--",
+                title,
+                i18nc("@info", "Script finished with exit code %1.",
+                      exit_code),
+            ]
         )
 
         notification = QProcess(self)
@@ -287,8 +330,9 @@ class ProcessRunner(QObject):
             """Report a failure to start the notification process."""
             if error == QProcess.FailedToStart:
                 self.notificationError.emit(
-                    "Could not start notify-send: "
-                    f"{notification.errorString()}"
+                    i18nc("@info:status %1 is the error",
+                          "Could not start notify-send: %1",
+                          notification.errorString())
                 )
                 self._notification_processes.discard(notification)
                 notification.deleteLater()
@@ -310,12 +354,15 @@ class ProcessRunner(QObject):
             if code != 0 or status != QProcess.NormalExit:
                 detail = error or notification.errorString()
                 self.notificationError.emit(
-                    f"Could not send desktop notification: {detail}"
+                    i18nc("@info:status %1 is the error",
+                          "Could not send desktop notification: %1", detail)
                 )
             elif action == "retry":
                 if self.running:
                     self.notificationError.emit(
-                        "Cannot retry while another command is running."
+                        i18nc("@info:status",
+                              "Cannot retry while another command is "
+                              "running.")
                     )
                 else:
                     self.start_command_with_args(
@@ -325,7 +372,8 @@ class ProcessRunner(QObject):
                 started, _ = QProcess.startDetached("xdg-open", [log_path])
                 if not started:
                     self.notificationError.emit(
-                        "Could not open the command log."
+                        i18nc("@info:status",
+                              "Could not open the command log.")
                     )
 
         notification.errorOccurred.connect(failed)
@@ -347,11 +395,17 @@ def _validate_items(items: Any, location: str) -> None:
     Raise ``ValueError`` naming ``location`` when the structure is invalid.
     """
     if not isinstance(items, list):
-        raise ValueError(f"{location} must be a list")
+        raise ValueError(
+            i18nc("@info %1 is a location in the file",
+                  "%1 must be a list", location)
+        )
     for index, item in enumerate(items):
         item_location = f"{location}[{index}]"
         if not isinstance(item, dict):
-            raise ValueError(f"{item_location} must be an object")
+            raise ValueError(
+                i18nc("@info %1 is a location in the file",
+                      "%1 must be an object", item_location)
+            )
         if "items" in item:
             _validate_items(item["items"], f"{item_location}.items")
 
@@ -364,14 +418,22 @@ def _validate_config(data: Any) -> None:
     the structure is invalid.
     """
     if not isinstance(data, dict):
-        raise ValueError("the top level must be an object")
+        raise ValueError(
+            i18nc("@info", "the top level must be an object")
+        )
     sections = data.get("sections", [])
     if not isinstance(sections, list):
-        raise ValueError("sections must be a list")
+        raise ValueError(
+            i18nc("@info %1 is a location in the file",
+                  "%1 must be a list", "sections")
+        )
     for index, section in enumerate(sections):
         location = f"sections[{index}]"
         if not isinstance(section, dict):
-            raise ValueError(f"{location} must be an object")
+            raise ValueError(
+                i18nc("@info %1 is a location in the file",
+                      "%1 must be an object", location)
+            )
         if "items" in section:
             _validate_items(section["items"], f"{location}.items")
 
@@ -387,7 +449,9 @@ def _write_json_atomic(path: Path, payload: Dict[str, Any]) -> None:
     mode = None
     if target.exists():
         if not os.access(target, os.W_OK):
-            raise PermissionError(f"{target} is not writable")
+            raise PermissionError(
+                i18nc("@info %1 is a file path", "%1 is not writable", target)
+            )
         mode = stat.S_IMODE(target.stat().st_mode)
 
     fd, name = tempfile.mkstemp(
@@ -453,11 +517,14 @@ class LauncherBackend(QObject):
                 data = json.load(file)
             _validate_config(data)
         except (OSError, ValueError) as exc:
-            self._config_error = (
-                f"Could not load {self._config_path}: {exc}\n"
+            self._config_error = i18nc(
+                "@info %1 is a file path, %2 is the error",
+                "Could not load %1: %2\n"
                 "The file will not be overwritten, and changes to the menu "
                 "or settings will not be saved. Fix the file and restart "
-                "Kumi, or import a JSON backup."
+                "Kumi, or import a JSON backup.",
+                self._config_path,
+                exc,
             )
             print(self._config_error, file=sys.stderr)
             return
@@ -488,8 +555,11 @@ class LauncherBackend(QObject):
         """
         if self._config_error:
             self.statusNotification.emit(
-                "Not saved: the existing configuration file could not be "
-                "loaded and has been left unchanged.",
+                i18nc(
+                    "@info:status",
+                    "Not saved: the existing configuration file could not "
+                    "be loaded and has been left unchanged.",
+                ),
                 False,
             )
             return False
@@ -498,7 +568,9 @@ class LauncherBackend(QObject):
             return True
         except (OSError, ValueError) as exc:
             self.statusNotification.emit(
-                f"Could not save configuration: {exc}", False
+                i18nc("@info:status %1 is the error",
+                      "Could not save configuration: %1", exc),
+                False,
             )
             return False
 
@@ -546,13 +618,16 @@ class LauncherBackend(QObject):
             os.replace(temp_path, self._history_file)
             return True
         except OSError as exc:
-            message = f"Could not save recent items: {exc}"
+            message = i18nc("@info:status %1 is the error",
+                            "Could not save recent items: %1", exc)
             if temp_path is not None:
                 try:
                     temp_path.unlink(missing_ok=True)
                 except OSError as cleanup_error:
-                    message += (
-                        f" (could not remove temporary file: {cleanup_error})"
+                    message += " " + i18nc(
+                        "@info:status %1 is the error",
+                        "(could not remove temporary file: %1)",
+                        cleanup_error,
                     )
             self.statusNotification.emit(message, False)
             return False
@@ -588,7 +663,9 @@ class LauncherBackend(QObject):
             self.modifierChanged.emit()
             if saved:
                 self.statusNotification.emit(
-                    f"Shortcut modifier updated to: {modifier}", True
+                    i18nc("@info:status %1 is a key combination",
+                          "Shortcut modifier updated to: %1", modifier),
+                    True,
                 )
 
     @Property(bool, notify=showCommandChanged)
@@ -604,10 +681,12 @@ class LauncherBackend(QObject):
             self._show_command = bool_val
             saved = self._save_config_file()
             self.showCommandChanged.emit()
-            state_label = "shown" if bool_val else "hidden"
             if saved:
                 self.statusNotification.emit(
-                    f"Command preview {state_label}.", True
+                    i18nc("@info:status", "Command preview shown.")
+                    if bool_val
+                    else i18nc("@info:status", "Command preview hidden."),
+                    True,
                 )
 
     @Property(bool, notify=promptArgumentsChanged)
@@ -623,10 +702,14 @@ class LauncherBackend(QObject):
             self._prompt_arguments = bool_val
             saved = self._save_config_file()
             self.promptArgumentsChanged.emit()
-            state_label = "enabled" if bool_val else "disabled"
             if saved:
                 self.statusNotification.emit(
-                    f"Global argument prompt {state_label}.", True
+                    i18nc("@info:status", "Global argument prompt enabled.")
+                    if bool_val
+                    else i18nc(
+                        "@info:status", "Global argument prompt disabled."
+                    ),
+                    True,
                 )
 
     @Property(bool, notify=showOutputWindowChanged)
@@ -642,10 +725,14 @@ class LauncherBackend(QObject):
             self._show_output_window = bool_val
             saved = self._save_config_file()
             self.showOutputWindowChanged.emit()
-            state_label = "enabled" if bool_val else "disabled"
             if saved:
                 self.statusNotification.emit(
-                    f"Execution output window {state_label}.", True
+                    i18nc("@info:status", "Execution output window enabled.")
+                    if bool_val
+                    else i18nc(
+                        "@info:status", "Execution output window disabled."
+                    ),
+                    True,
                 )
 
     @Property("QVariantList", notify=sectionsChanged)
@@ -697,10 +784,14 @@ class LauncherBackend(QObject):
             return False
 
         for section in self._sections:
-            title = section.get("title", "General")
+            title = section.get(
+                "title", i18nc("@label section without a title", "General")
+            )
             if _search_items(section.get("items", []), title):
                 return title
-        return "Other / Unknown"
+        return i18nc(
+            "@label commands not found in any section", "Other / Unknown"
+        )
 
     @Slot(result="QStringList")
     def get_available_sections(self) -> List[str]:
@@ -749,7 +840,8 @@ class LauncherBackend(QObject):
                 pass
         self.statsChanged.emit()
         self.statusNotification.emit(
-            "Execution statistics successfully reset.", True
+            i18nc("@info:status", "Execution statistics successfully reset."),
+            True,
         )
 
     @Slot(str, result="QStringList")
@@ -778,8 +870,11 @@ class LauncherBackend(QObject):
                 target_path
             ) == os.path.realpath(self._config_path):
                 self.statusNotification.emit(
-                    "Export error: choose another file to avoid overwriting "
-                    "the invalid configuration.",
+                    i18nc(
+                        "@info:status",
+                        "Export error: choose another file to avoid "
+                        "overwriting the invalid configuration.",
+                    ),
                     False,
                 )
                 return False
@@ -788,11 +883,17 @@ class LauncherBackend(QObject):
                     self._config_payload(), file, indent=4, ensure_ascii=False
                 )
             self.statusNotification.emit(
-                f"Backup exported to: {target_path.name}", True
+                i18nc("@info:status %1 is a file name",
+                      "Backup exported to: %1", target_path.name),
+                True,
             )
             return True
         except (OSError, ValueError) as exc:
-            self.statusNotification.emit(f"Export error: {exc}", False)
+            self.statusNotification.emit(
+                i18nc("@info:status %1 is the error", "Export error: %1",
+                      exc),
+                False,
+            )
             return False
 
     @Slot(str, result=bool)
@@ -810,7 +911,9 @@ class LauncherBackend(QObject):
                 not isinstance(parsed_data, dict)
                 or "sections" not in parsed_data
             ):
-                self.statusNotification.emit("Invalid file structure.", False)
+                self.statusNotification.emit(
+                    i18nc("@info:status", "Invalid file structure."), False
+                )
                 return False
             _validate_config(parsed_data)
 
@@ -832,13 +935,24 @@ class LauncherBackend(QObject):
             self.showCommandChanged.emit()
             self.promptArgumentsChanged.emit()
             self.showOutputWindowChanged.emit()
-            message = f"Backup imported: {source_path.name}"
-            if preserved is not None:
-                message += f". Invalid file preserved as {preserved.name}"
+            if preserved is None:
+                message = i18nc("@info:status %1 is a file name",
+                                "Backup imported: %1", source_path.name)
+            else:
+                message = i18nc(
+                    "@info:status %1 and %2 are file names",
+                    "Backup imported: %1. Invalid file preserved as %2",
+                    source_path.name,
+                    preserved.name,
+                )
             self.statusNotification.emit(message, True)
             return True
         except (json.JSONDecodeError, OSError, ValueError) as exc:
-            self.statusNotification.emit(f"Import error: {exc}", False)
+            self.statusNotification.emit(
+                i18nc("@info:status %1 is the error", "Import error: %1",
+                      exc),
+                False,
+            )
             return False
 
     @Slot(str, result="QStringList")
@@ -879,10 +993,15 @@ class LauncherBackend(QObject):
             parsed_data = json.loads(json_string)
             _validate_config(parsed_data)
             if "sections" not in parsed_data:
-                raise ValueError("sections is missing")
+                raise ValueError(
+                    i18nc("@info %1 is a field name", "%1 is missing",
+                          "sections")
+                )
         except ValueError as exc:
             self.statusNotification.emit(
-                f"Invalid configuration: {exc}", False
+                i18nc("@info:status %1 is the error",
+                      "Invalid configuration: %1", exc),
+                False,
             )
             return False
         previous = self._sections
@@ -911,7 +1030,9 @@ class LauncherBackend(QObject):
             )
         ]
         if len(self._favorites) == len(previous):
-            self.statusNotification.emit("Recent item not found.", False)
+            self.statusNotification.emit(
+                i18nc("@info:status", "Recent item not found."), False
+            )
         elif self._save_history():
             self.favoritesChanged.emit()
         else:
@@ -925,7 +1046,9 @@ class LauncherBackend(QObject):
         arguments. Statistics are accumulated per command.
         """
         command = item.get("command", "")
-        name = item.get("name", "Unknown")
+        name = item.get(
+            "name", i18nc("@label item without a name", "Unknown")
+        )
         icon = item.get("icon", "application-x-executable")
         if not command.strip():
             return
@@ -1017,6 +1140,7 @@ def _config_dir() -> Path:
 def main() -> int:
     """Initialize and execute the Kirigami application launcher."""
     _clean_old_temp_logs()
+    use_source_catalogs()
     os.environ["QT_QUICK_CONTROLS_STYLE"] = "org.kde.desktop"
     app = QGuiApplication(sys.argv)
     app.setApplicationName("Kumi")
@@ -1033,6 +1157,7 @@ def main() -> int:
     process_runner = ProcessRunner()
 
     engine = QQmlApplicationEngine()
+    setup_qml_context(engine)
     engine.rootContext().setContextProperty("backend", backend)
     engine.rootContext().setContextProperty("processRunner", process_runner)
     engine.load(str(qml_file))

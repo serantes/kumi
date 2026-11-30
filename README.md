@@ -9,6 +9,10 @@ interface uses Qt Quick and KDE Kirigami.
 - The Qt Quick Controls and KDE Kirigami 6 QML modules and the
   `org.kde.desktop` style, installed using the system package manager. They
   must be compatible with the Qt version used by PySide6.
+- The KDE Frameworks 6.23 or later KI18n QML module (`org.kde.ki18n`), which
+  translates the interface.
+- To build and install: `msgfmt` from GNU gettext, which compiles the
+  translations.
 - Bash to run configured commands, and `setsid` (util-linux) to stop the
   processes they start. Desktop notifications require `notify-send`
   (libnotify) with action support and a freedesktop.org-compatible
@@ -62,15 +66,48 @@ To run the tests from the project directory, with PySide6 and the QML modules
 listed above installed:
 
 ```sh
-QT_QPA_PLATFORM=offscreen QT_QUICK_CONTROLS_STYLE=org.kde.desktop \
-  PYTHONPATH=src python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
+
+The interface tests run without a display and with the `org.kde.desktop`
+style unless `QT_QPA_PLATFORM` or `QT_QUICK_CONTROLS_STYLE` say otherwise.
+
+In Visual Studio Code, with the Python extension, the tests appear in the
+Testing view: `.vscode/settings.json` enables unittest discovery in `tests`,
+and `.vscode/python.env` adds `src` to the module path for tests and
+debugging. Select a Python interpreter that has PySide6 installed, such as
+the system one.
 
 Check Python style with Flake8:
 
 ```sh
 flake8 src/kumi tests
 ```
+
+### Translations
+
+Kumi follows KDE's translation conventions. Its interface is in English and
+uses the language configured on the system (`LANGUAGE`, `LC_ALL`,
+`LC_MESSAGES` or `LANG`). QML text goes through the `KI18n` singleton, and
+Python text through the matching helpers in `kumi.i18n`; both read the same
+gettext catalogs of the `kumi` domain. Use `i18nc()` with a KDE semantic
+context such as `@action:button` or `@info:status`, `%1`, `%2`... for values
+and `i18ncp()` for plurals; never build sentences by concatenating text.
+
+Translations live in `po/<language>/kumi.po`. `Messages.sh` extracts the
+messages, as KDE's scripty expects. To update the template, merge it into
+every translation and compile the catalogs for running from the source tree:
+
+```sh
+tools/update-translations.sh
+```
+
+Start a new translation with
+`msginit -i po/kumi.pot -l <language> -o po/<language>/kumi.po`. When run from
+the source tree, Kumi uses the catalogs compiled in `build/share/locale`;
+installation places them in `share/locale` under the prefix. Translate the
+desktop launcher by adding keys such as `Comment[<language>]` to
+`data/applications/kumi.desktop`.
 
 Qt signals and properties retain their existing camelCase names because they
 are part of the QML interface; unittest lifecycle methods use the names

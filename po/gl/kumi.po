@@ -1,0 +1,719 @@
+# Galician translations for kumi package.
+# Copyright (C) 2026 Kumi contributors
+# This file is distributed under the same license as the kumi package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kumi 0.2.0\n"
+"Report-Msgid-Bugs-To: kumi\n"
+"POT-Creation-Date: 2026-11-30 19:36+0100\n"
+"PO-Revision-Date: 2026-11-30 19:36+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/kumi/main.py:132
+msgctxt "@info:status %1 is an item name"
+msgid "Could not launch: %1"
+msgstr "Non se puido lanzar: %1"
+
+#: src/kumi/main.py:149
+msgctxt "@info:status"
+msgid "Could not stop the previous command."
+msgstr "Non se puido deter a orde anterior."
+
+#: src/kumi/main.py:166
+msgctxt "@info:status %1 is an item name"
+msgid "Previous command stopped: %1"
+msgstr "Orde anterior detida: %1"
+
+#: src/kumi/main.py:181
+msgctxt "@info:status"
+msgid "Process cancelled by user"
+msgstr "Proceso cancelado polo usuario"
+
+#: src/kumi/main.py:210
+msgctxt "@info:status"
+msgid "Failed to start (check file path, shebang, or +x permissions)."
+msgstr "Non se puido iniciar (comprobe a ruta do ficheiro, o shebang ou os permisos +x)."
+
+#: src/kumi/main.py:214
+msgctxt "@info:status"
+msgid "Process crashed unexpectedly."
+msgstr "O proceso pechouse de forma inesperada."
+
+#: src/kumi/main.py:216
+msgctxt "@info:status"
+msgid "Process timed out."
+msgstr "Esgotouse o tempo de espera do proceso."
+
+#: src/kumi/main.py:218
+msgctxt "@info:status"
+msgid "Write error to process."
+msgstr "Erro ao escribir no proceso."
+
+#: src/kumi/main.py:221
+msgctxt "@info:status"
+msgid "Read error from process."
+msgstr "Erro ao ler do proceso."
+
+#: src/kumi/main.py:224
+msgctxt "@info:status"
+msgid "Unknown process execution error."
+msgstr "Erro descoñecido ao executar o proceso."
+
+#: src/kumi/main.py:228
+msgctxt "@info:status"
+msgid "Process error."
+msgstr "Erro do proceso."
+
+#: src/kumi/main.py:231
+msgctxt "@info:status"
+msgid "Error: %1"
+msgstr "Erro: %1"
+
+#: src/kumi/main.py:237
+msgctxt "@info:status"
+msgid "Execution aborted: %1"
+msgstr "Execución interrompida: %1"
+
+#: src/kumi/main.py:269
+msgctxt "@info:status"
+msgid "Process finished with exit code %1"
+msgstr "O proceso rematou co código de saída %1"
+
+#: src/kumi/main.py:289
+msgctxt "@info:status %1 is the error"
+msgid "Could not save command log: %1"
+msgstr "Non se puido gardar o rexistro da orde: %1"
+
+#: src/kumi/main.py:306
+msgctxt "@title %1 is an item name"
+msgid "Command completed: %1"
+msgstr "Orde completada: %1"
+
+#: src/kumi/main.py:308
+msgctxt "@title %1 is an item name"
+msgid "Command failed: %1"
+msgstr "Orde fallida: %1"
+
+#: src/kumi/main.py:313
+msgctxt "@action:button"
+msgid "Retry"
+msgstr "Tentar de novo"
+
+#: src/kumi/main.py:316
+msgctxt "@action:button"
+msgid "View Log"
+msgstr "Ver o rexistro"
+
+#: src/kumi/main.py:321
+msgctxt "@info"
+msgid "Script finished with exit code %1."
+msgstr "O script rematou co código de saída %1."
+
+#: src/kumi/main.py:334
+msgctxt "@info:status %1 is the error"
+msgid "Could not start notify-send: %1"
+msgstr "Non se puido iniciar notify-send: %1"
+
+#: src/kumi/main.py:358
+msgctxt "@info:status %1 is the error"
+msgid "Could not send desktop notification: %1"
+msgstr "Non se puido enviar a notificación de escritorio: %1"
+
+#: src/kumi/main.py:364
+msgctxt "@info:status"
+msgid "Cannot retry while another command is running."
+msgstr "Non se pode tentar de novo mentres se executa outra orde."
+
+#: src/kumi/main.py:376
+msgctxt "@info:status"
+msgid "Could not open the command log."
+msgstr "Non se puido abrir o rexistro da orde."
+
+#: src/kumi/main.py:400 src/kumi/main.py:428
+msgctxt "@info %1 is a location in the file"
+msgid "%1 must be a list"
+msgstr "%1 debe ser unha lista"
+
+#: src/kumi/main.py:407 src/kumi/main.py:435
+msgctxt "@info %1 is a location in the file"
+msgid "%1 must be an object"
+msgstr "%1 debe ser un obxecto"
+
+#: src/kumi/main.py:422
+msgctxt "@info"
+msgid "the top level must be an object"
+msgstr "o nivel superior debe ser un obxecto"
+
+#: src/kumi/main.py:453
+msgctxt "@info %1 is a file path"
+msgid "%1 is not writable"
+msgstr "Non se pode escribir en %1"
+
+#: src/kumi/main.py:522
+msgctxt "@info %1 is a file path, %2 is the error"
+msgid ""
+"Could not load %1: %2\n"
+"The file will not be overwritten, and changes to the menu or settings will not be saved. Fix the file and restart Kumi, or import a JSON backup."
+msgstr "Non se puido cargar %1: %2\nO ficheiro non se sobrescribirá e os cambios no menú ou na configuración non se gardarán. Corrixa o ficheiro e reinicie Kumi, ou importe unha copia de seguranza JSON."
+
+#: src/kumi/main.py:560
+msgctxt "@info:status"
+msgid "Not saved: the existing configuration file could not be loaded and has been left unchanged."
+msgstr "Non se gardou: o ficheiro de configuración existente non se puido cargar e deixouse sen cambios."
+
+#: src/kumi/main.py:572
+msgctxt "@info:status %1 is the error"
+msgid "Could not save configuration: %1"
+msgstr "Non se puido gardar a configuración: %1"
+
+#: src/kumi/main.py:622
+msgctxt "@info:status %1 is the error"
+msgid "Could not save recent items: %1"
+msgstr "Non se puideron gardar os elementos recentes: %1"
+
+#: src/kumi/main.py:629
+msgctxt "@info:status %1 is the error"
+msgid "(could not remove temporary file: %1)"
+msgstr "(non se puido eliminar o ficheiro temporal: %1)"
+
+#: src/kumi/main.py:667
+msgctxt "@info:status %1 is a key combination"
+msgid "Shortcut modifier updated to: %1"
+msgstr "Modificador dos atallos cambiado a: %1"
+
+#: src/kumi/main.py:686
+msgctxt "@info:status"
+msgid "Command preview shown."
+msgstr "Vista previa da orde visíbel."
+
+#: src/kumi/main.py:688
+msgctxt "@info:status"
+msgid "Command preview hidden."
+msgstr "Vista previa da orde agochada."
+
+#: src/kumi/main.py:707
+msgctxt "@info:status"
+msgid "Global argument prompt enabled."
+msgstr "Petición global de argumentos activada."
+
+#: src/kumi/main.py:710
+msgctxt "@info:status"
+msgid "Global argument prompt disabled."
+msgstr "Petición global de argumentos desactivada."
+
+#: src/kumi/main.py:730
+msgctxt "@info:status"
+msgid "Execution output window enabled."
+msgstr "Xanela de saída da execución activada."
+
+#: src/kumi/main.py:733
+msgctxt "@info:status"
+msgid "Execution output window disabled."
+msgstr "Xanela de saída da execución desactivada."
+
+#: src/kumi/main.py:788
+msgctxt "@label section without a title"
+msgid "General"
+msgstr "Xeral"
+
+#: src/kumi/main.py:793
+msgctxt "@label commands not found in any section"
+msgid "Other / Unknown"
+msgstr "Outras / Descoñecidas"
+
+#: src/kumi/main.py:843
+msgctxt "@info:status"
+msgid "Execution statistics successfully reset."
+msgstr "Restabelecéronse as estatísticas de execución."
+
+#: src/kumi/main.py:875
+msgctxt "@info:status"
+msgid "Export error: choose another file to avoid overwriting the invalid configuration."
+msgstr "Erro ao exportar: escolla outro ficheiro para non sobrescribir a configuración incorrecta."
+
+#: src/kumi/main.py:887
+msgctxt "@info:status %1 is a file name"
+msgid "Backup exported to: %1"
+msgstr "Copia de seguranza exportada a: %1"
+
+#: src/kumi/main.py:893
+msgctxt "@info:status %1 is the error"
+msgid "Export error: %1"
+msgstr "Erro ao exportar: %1"
+
+#: src/kumi/main.py:915
+msgctxt "@info:status"
+msgid "Invalid file structure."
+msgstr "A estrutura do ficheiro é incorrecta."
+
+#: src/kumi/main.py:940
+msgctxt "@info:status %1 is a file name"
+msgid "Backup imported: %1"
+msgstr "Copia de seguranza importada: %1"
+
+#: src/kumi/main.py:944
+msgctxt "@info:status %1 and %2 are file names"
+msgid "Backup imported: %1. Invalid file preserved as %2"
+msgstr "Copia de seguranza importada: %1. O ficheiro incorrecto conservouse como %2"
+
+#: src/kumi/main.py:952
+msgctxt "@info:status %1 is the error"
+msgid "Import error: %1"
+msgstr "Erro ao importar: %1"
+
+#: src/kumi/main.py:997
+msgctxt "@info %1 is a field name"
+msgid "%1 is missing"
+msgstr "falta %1"
+
+#: src/kumi/main.py:1003
+msgctxt "@info:status %1 is the error"
+msgid "Invalid configuration: %1"
+msgstr "Configuración incorrecta: %1"
+
+#: src/kumi/main.py:1034
+msgctxt "@info:status"
+msgid "Recent item not found."
+msgstr "Non se atopou o elemento recente."
+
+#: src/kumi/main.py:1050
+msgctxt "@label item without a name"
+msgid "Unknown"
+msgstr "Descoñecido"
+
+#: src/kumi/main.qml:108 src/kumi/main.qml:161 src/kumi/main.qml:298
+msgctxt "@info:progress %1 is an item name"
+msgid "Executing: %1"
+msgstr "Executando: %1"
+
+#: src/kumi/main.qml:123
+msgctxt "@title:window"
+msgid "Configuration Not Loaded"
+msgstr "Configuración non cargada"
+
+#: src/kumi/main.qml:177
+msgctxt "@title:window"
+msgid "Select System Icon"
+msgstr "Seleccionar unha icona do sistema"
+
+#: src/kumi/main.qml:191
+msgctxt "@info:placeholder"
+msgid "Search icon…"
+msgstr "Buscar unha icona…"
+
+#: src/kumi/main.qml:247
+msgctxt "@title:window"
+msgid "Export Backup Configuration"
+msgstr "Exportar unha copia de seguranza da configuración"
+
+#: src/kumi/main.qml:250 src/kumi/main.qml:258
+msgctxt "@item:inlistbox file type"
+msgid "JSON Files (*.json)"
+msgstr "Ficheiros JSON (*.json)"
+
+#: src/kumi/main.qml:256
+msgctxt "@title:window"
+msgid "Import Backup Configuration"
+msgstr "Importar unha copia de seguranza da configuración"
+
+#: src/kumi/main.qml:272
+msgctxt "@title:window"
+msgid "Execution Parameters"
+msgstr "Parámetros de execución"
+
+#: src/kumi/main.qml:314
+msgctxt "@label %1 is an item name"
+msgid "Configure arguments for: %1"
+msgstr "Configurar os argumentos de: %1"
+
+#: src/kumi/main.qml:321
+msgctxt "@label %1 is a shell command"
+msgid "Base command: %1"
+msgstr "Orde base: %1"
+
+#: src/kumi/main.qml:329
+msgctxt "@label:listbox"
+msgid "Custom arguments:"
+msgstr "Argumentos personalizados:"
+
+#: src/kumi/main.qml:349
+msgctxt "@info:status %1 is an item name"
+msgid "Launched: %1"
+msgstr "Lanzado: %1"
+
+#: src/kumi/main.qml:361
+msgctxt "@info:status %1 is the running command, %2 the exit code"
+msgid "%1 (Failed with exit code %2)"
+msgstr "%1 (fallou co código de saída %2)"
+
+#: src/kumi/main.qml:366
+msgctxt "@info:status %1 is the running command"
+msgid "%1 (Completed successfully)"
+msgstr "%1 (completado correctamente)"
+
+#: src/kumi/main.qml:367
+msgctxt "@info:status"
+msgid "Command completed successfully"
+msgstr "Orde completada correctamente"
+
+#: src/kumi/main.qml:377
+msgctxt "@title:window"
+msgid "Save Console Output"
+msgstr "Gardar a saída da consola"
+
+#: src/kumi/main.qml:379
+msgctxt "@item:inlistbox file type"
+msgid "Text Files (*.txt)"
+msgstr "Ficheiros de texto (*.txt)"
+
+#: src/kumi/main.qml:386
+msgctxt "@title:window"
+msgid "Live Process Output (STDOUT & STDERR)"
+msgstr "Saída do proceso en directo (STDOUT e STDERR)"
+
+#: src/kumi/main.qml:400
+msgctxt "@action:button"
+msgid "Abort"
+msgstr "Interromper"
+
+#: src/kumi/main.qml:400
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Pechar"
+
+#: src/kumi/main.qml:427
+msgctxt "@info:progress"
+msgid "Executing command…"
+msgstr "Executando a orde…"
+
+#: src/kumi/main.qml:434
+msgctxt "@action:button"
+msgid "Save Log"
+msgstr "Gardar o rexistro"
+
+#: src/kumi/main.qml:464
+msgctxt "@title"
+msgid "Options"
+msgstr "Opcións"
+
+#: src/kumi/main.qml:476 src/kumi/main.qml:486 src/kumi/main.qml:556
+msgctxt "@title:tab"
+msgid "Recent"
+msgstr "Recentes"
+
+#: src/kumi/main.qml:536
+msgctxt "@title:tab"
+msgid "Settings"
+msgstr "Configuración"
+
+#: src/kumi/main.qml:573
+msgctxt "@title"
+msgid "Settings & Configuration"
+msgstr "Preferencias e configuración"
+
+#: src/kumi/main.qml:587
+msgctxt "@title:group"
+msgid "Menu Management & Insights"
+msgstr "Xestión do menú e estatísticas"
+
+#: src/kumi/main.qml:596
+msgctxt "@action:button"
+msgid "Open Menu Editor"
+msgstr "Abrir o editor do menú"
+
+#: src/kumi/main.qml:613
+msgctxt "@action:button"
+msgid "View Analytics"
+msgstr "Ver as estatísticas"
+
+#: src/kumi/main.qml:635
+msgctxt "@title:group"
+msgid "Execution & Display Options"
+msgstr "Opcións de execución e visualización"
+
+#: src/kumi/main.qml:648
+msgctxt "@option:check"
+msgid "Always prompt for arguments before running"
+msgstr "Pedir sempre argumentos antes de executar"
+
+#: src/kumi/main.qml:652
+msgctxt "@info"
+msgid "Force the argument input dialog on every command (when off, only items with “Ask Args” enabled in the editor will prompt)."
+msgstr "Mostrar o diálogo de argumentos en todas as ordes (se está desactivado, só o farán os elementos con «Pedir args» activado no editor)."
+
+#: src/kumi/main.qml:680
+msgctxt "@option:check"
+msgid "Show shell command under item title"
+msgstr "Mostrar a orde do intérprete baixo o título do elemento"
+
+#: src/kumi/main.qml:684
+msgctxt "@info"
+msgid "Display the raw executable command string inside launcher cards (disabled by default)."
+msgstr "Mostra a orde executábel tal cal dentro das tarxetas do lanzador (desactivado de maneira predeterminada)."
+
+#: src/kumi/main.qml:710
+msgctxt "@title:group"
+msgid "Configuration Backup & Restore"
+msgstr "Copia de seguranza e restauración da configuración"
+
+#: src/kumi/main.qml:715
+msgctxt "@info"
+msgid "Export your current menu layout and shortcut settings to a JSON file, or restore from a previous backup:"
+msgstr "Exporte a estrutura actual do menú e a configuración dos atallos a un ficheiro JSON, ou restaure unha copia de seguranza anterior:"
+
+#: src/kumi/main.qml:727
+msgctxt "@action:button"
+msgid "Export JSON Backup"
+msgstr "Exportar unha copia JSON"
+
+#: src/kumi/main.qml:735
+msgctxt "@action:button"
+msgid "Import JSON Backup"
+msgstr "Importar unha copia JSON"
+
+#: src/kumi/main.qml:752
+msgctxt "@title:group"
+msgid "Global Shortcut Modifier (1 to 9):"
+msgstr "Modificador global dos atallos (1 a 9):"
+
+#: src/kumi/main.qml:757
+msgctxt "@info"
+msgid "Select modifier keys to avoid desktop environment key collisions:"
+msgstr "Seleccione as teclas modificadoras para evitar conflitos cos atallos do contorno de escritorio:"
+
+#: src/kumi/main.qml:792
+msgctxt "@title"
+msgid "Execution Statistics & Frequency"
+msgstr "Estatísticas e frecuencia de execución"
+
+#: src/kumi/main.qml:795
+msgctxt "@item:inlistbox all paths"
+msgid "All"
+msgstr "Todas"
+
+#: src/kumi/main.qml:821 src/kumi/main.qml:1182
+msgctxt "@action:button"
+msgid "Back to Settings"
+msgstr "Volver á configuración"
+
+#: src/kumi/main.qml:832
+msgctxt "@label:listbox"
+msgid "Filter by path:"
+msgstr "Filtrar pola ruta:"
+
+#: src/kumi/main.qml:845
+msgctxt "@action:button"
+msgid "Reset Statistics"
+msgstr "Restabelecer as estatísticas"
+
+#: src/kumi/main.qml:902 src/kumi/main.qml:1927
+msgctxt "@label %1 is a menu path"
+msgid "Path: %1"
+msgstr "Ruta: %1"
+
+#: src/kumi/main.qml:919
+msgctxt "@label not available"
+msgid "N/A"
+msgstr "N/D"
+
+#: src/kumi/main.qml:919
+msgctxt "@label %1 is a date and time"
+msgid "Last executed: %1"
+msgstr "Última execución: %1"
+
+#: src/kumi/main.qml:930
+msgctxt "@label"
+msgid "%1 execution"
+msgid_plural "%1 executions"
+msgstr[0] "%1 execución"
+msgstr[1] "%1 execucións"
+
+#: src/kumi/main.qml:971
+msgctxt "@title"
+msgid "Visual Menu Editor"
+msgstr "Editor visual do menú"
+
+#: src/kumi/main.qml:1013 src/kumi/main.qml:1446
+msgctxt "@label"
+msgid "No Section Selected"
+msgstr "Non hai ningunha sección seleccionada"
+
+#: src/kumi/main.qml:1020
+msgctxt "@info:status"
+msgid "Configuration saved successfully"
+msgstr "A configuración gardouse correctamente"
+
+#: src/kumi/main.qml:1101 src/kumi/main.qml:1278
+msgctxt "@item default name"
+msgid "New Section"
+msgstr "Nova sección"
+
+#: src/kumi/main.qml:1109 src/kumi/main.qml:1485
+msgctxt "@item default name"
+msgid "New Command"
+msgstr "Nova orde"
+
+#: src/kumi/main.qml:1110 src/kumi/main.qml:1486
+msgctxt "@item default description"
+msgid "Description"
+msgstr "Descrición"
+
+#: src/kumi/main.qml:1135 src/kumi/main.qml:1465
+msgctxt "@item default name"
+msgid "New Submenu"
+msgstr "Novo submenú"
+
+#: src/kumi/main.qml:1195
+msgctxt "@label"
+msgid "Main Sections (Root)"
+msgstr "Seccións principais (raíz)"
+
+#: src/kumi/main.qml:1196
+msgctxt "@label %1 is a submenu name"
+msgid "Submenu: %1"
+msgstr "Submenú: %1"
+
+#: src/kumi/main.qml:1203
+msgctxt "@action:button"
+msgid "Save All Changes"
+msgstr "Gardar todos os cambios"
+
+#: src/kumi/main.qml:1253 src/kumi/main.qml:1863
+msgctxt "@action:button"
+msgid "Back"
+msgstr "Atrás"
+
+#: src/kumi/main.qml:1264
+msgctxt "@title:group"
+msgid "Main Sections"
+msgstr "Seccións principais"
+
+#: src/kumi/main.qml:1265
+msgctxt "@label %1 is a submenu name"
+msgid "Current: %1"
+msgstr "Actual: %1"
+
+#: src/kumi/main.qml:1272
+msgctxt "@action:button"
+msgid "Add Section"
+msgstr "Engadir unha sección"
+
+#: src/kumi/main.qml:1415
+msgctxt "@info"
+msgid ""
+"Editing submenu contents.\n"
+"Use “Back” to return to the parent level."
+msgstr "Editando o contido do submenú.\nUse «Atrás» para volver ao nivel superior."
+
+#: src/kumi/main.qml:1448
+msgctxt "@title:group %1 is a section name"
+msgid "Items in: %1"
+msgstr "Elementos de: %1"
+
+#: src/kumi/main.qml:1449
+msgctxt "@title:group %1 is a submenu name"
+msgid "Items in Submenu: %1"
+msgstr "Elementos do submenú: %1"
+
+#: src/kumi/main.qml:1457
+msgctxt "@action:button"
+msgid "Add Submenu"
+msgstr "Engadir un submenú"
+
+#: src/kumi/main.qml:1477
+msgctxt "@action:button"
+msgid "Add Item"
+msgstr "Engadir un elemento"
+
+#: src/kumi/main.qml:1530
+msgctxt "@info:placeholder"
+msgid "Label"
+msgstr "Etiqueta"
+
+#: src/kumi/main.qml:1569
+msgctxt "@info:placeholder"
+msgid "Shell Command"
+msgstr "Orde do intérprete"
+
+#: src/kumi/main.qml:1596
+msgctxt "@info:placeholder"
+msgid "Default Arguments"
+msgstr "Argumentos predeterminados"
+
+#: src/kumi/main.qml:1623
+msgctxt "@action:button open a submenu"
+msgid "Enter"
+msgstr "Entrar"
+
+#: src/kumi/main.qml:1640
+msgctxt "@option:check"
+msgid "Notify"
+msgstr "Notificar"
+
+#: src/kumi/main.qml:1655
+msgctxt "@option:check"
+msgid "Ask Args"
+msgstr "Pedir args"
+
+#: src/kumi/main.qml:1667
+msgctxt "@option:check"
+msgid "Show Output"
+msgstr "Mostrar a saída"
+
+#: src/kumi/main.qml:1679
+msgctxt "@option:check"
+msgid "Run Detached"
+msgstr "Executar á parte"
+
+#: src/kumi/main.qml:1697
+msgctxt "@item:inlistbox"
+msgid "No shortcut"
+msgstr "Sen atallo"
+
+#: src/kumi/main.qml:1699
+msgctxt "@item:inlistbox %1 is a number from 1 to 9"
+msgid "Shortcut %1"
+msgstr "Atallo %1"
+
+#: src/kumi/main.qml:1792
+msgctxt "@info:placeholder"
+msgid "Search…"
+msgstr "Buscar…"
+
+#: src/kumi/main.qml:1829
+msgctxt "@action:button"
+msgid "Go Back"
+msgstr "Volver"
+
+#: src/kumi/main.qml:1854
+msgctxt "@label item type"
+msgid "Submenu"
+msgstr "Submenú"
+
+#: src/kumi/main.qml:1863
+msgctxt "@action:button"
+msgid "Open"
+msgstr "Abrir"
+
+#: src/kumi/main.qml:1863 src/kumi/main.qml:1938
+msgctxt "@action:button"
+msgid "Run"
+msgstr "Executar"
+
+#: src/kumi/main.qml:1872
+msgctxt "@action:button"
+msgid "Remove from Recent"
+msgstr "Retirar dos recentes"
+
+#: src/kumi/main.qml:1874
+msgctxt "@info:tooltip"
+msgid "Remove from Recent"
+msgstr "Retirar dos recentes"

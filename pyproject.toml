@@ -23,8 +23,3 @@ kumi = ["main.qml", "icons/*.svg"]
 
 [tool.setuptools.dynamic]
 version = {attr = "kumi.__version__"}
-
-[tool.setuptools.data-files]
-"share/applications" = ["data/applications/kumi.desktop"]
-"share/icons/hicolor/scalable/apps" = ["src/kumi/icons/kumi.svg"]
-"share/icons/hicolor/symbolic/apps" = ["src/kumi/icons/kumi-symbolic.svg"]

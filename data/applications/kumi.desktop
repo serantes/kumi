@@ -2,7 +2,11 @@
 Type=Application
 Name=Kumi
 GenericName=Application Launcher
+GenericName[es]=Lanzador de aplicaciones
+GenericName[gl]=Lanzador de aplicacións
 Comment=Launch configurable applications and scripts
+Comment[es]=Lanza aplicaciones y scripts configurables
+Comment[gl]=Lanza aplicacións e scripts configurábeis
 Exec=kumi
 Icon=kumi
 Terminal=false

@@ -1,0 +1,4 @@
+include Messages.sh
+include po/kumi.pot
+recursive-include po *.po
+recursive-include tools *.sh

@@ -1,0 +1,731 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the kumi package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: kumi\n"
+"Report-Msgid-Bugs-To: kumi\n"
+"POT-Creation-Date: 2026-11-30 19:51+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/kumi/main.py:132
+msgctxt "@info:status %1 is an item name"
+msgid "Could not launch: %1"
+msgstr ""
+
+#: src/kumi/main.py:149
+msgctxt "@info:status"
+msgid "Could not stop the previous command."
+msgstr ""
+
+#: src/kumi/main.py:166
+msgctxt "@info:status %1 is an item name"
+msgid "Previous command stopped: %1"
+msgstr ""
+
+#: src/kumi/main.py:181
+msgctxt "@info:status"
+msgid "Process cancelled by user"
+msgstr ""
+
+#: src/kumi/main.py:210
+msgctxt "@info:status"
+msgid "Failed to start (check file path, shebang, or +x permissions)."
+msgstr ""
+
+#: src/kumi/main.py:214
+msgctxt "@info:status"
+msgid "Process crashed unexpectedly."
+msgstr ""
+
+#: src/kumi/main.py:216
+msgctxt "@info:status"
+msgid "Process timed out."
+msgstr ""
+
+#: src/kumi/main.py:218
+msgctxt "@info:status"
+msgid "Write error to process."
+msgstr ""
+
+#: src/kumi/main.py:221
+msgctxt "@info:status"
+msgid "Read error from process."
+msgstr ""
+
+#: src/kumi/main.py:224
+msgctxt "@info:status"
+msgid "Unknown process execution error."
+msgstr ""
+
+#: src/kumi/main.py:228
+msgctxt "@info:status"
+msgid "Process error."
+msgstr ""
+
+#: src/kumi/main.py:231
+msgctxt "@info:status"
+msgid "Error: %1"
+msgstr ""
+
+#: src/kumi/main.py:237
+msgctxt "@info:status"
+msgid "Execution aborted: %1"
+msgstr ""
+
+#: src/kumi/main.py:269
+msgctxt "@info:status"
+msgid "Process finished with exit code %1"
+msgstr ""
+
+#: src/kumi/main.py:289
+msgctxt "@info:status %1 is the error"
+msgid "Could not save command log: %1"
+msgstr ""
+
+#: src/kumi/main.py:306
+msgctxt "@title %1 is an item name"
+msgid "Command completed: %1"
+msgstr ""
+
+#: src/kumi/main.py:308
+msgctxt "@title %1 is an item name"
+msgid "Command failed: %1"
+msgstr ""
+
+#: src/kumi/main.py:313
+msgctxt "@action:button"
+msgid "Retry"
+msgstr ""
+
+#: src/kumi/main.py:316
+msgctxt "@action:button"
+msgid "View Log"
+msgstr ""
+
+#: src/kumi/main.py:321
+msgctxt "@info"
+msgid "Script finished with exit code %1."
+msgstr ""
+
+#: src/kumi/main.py:334
+msgctxt "@info:status %1 is the error"
+msgid "Could not start notify-send: %1"
+msgstr ""
+
+#: src/kumi/main.py:358
+msgctxt "@info:status %1 is the error"
+msgid "Could not send desktop notification: %1"
+msgstr ""
+
+#: src/kumi/main.py:364
+msgctxt "@info:status"
+msgid "Cannot retry while another command is running."
+msgstr ""
+
+#: src/kumi/main.py:376
+msgctxt "@info:status"
+msgid "Could not open the command log."
+msgstr ""
+
+#: src/kumi/main.py:400 src/kumi/main.py:428
+msgctxt "@info %1 is a location in the file"
+msgid "%1 must be a list"
+msgstr ""
+
+#: src/kumi/main.py:407 src/kumi/main.py:435
+msgctxt "@info %1 is a location in the file"
+msgid "%1 must be an object"
+msgstr ""
+
+#: src/kumi/main.py:422
+msgctxt "@info"
+msgid "the top level must be an object"
+msgstr ""
+
+#: src/kumi/main.py:453
+msgctxt "@info %1 is a file path"
+msgid "%1 is not writable"
+msgstr ""
+
+#: src/kumi/main.py:522
+msgctxt "@info %1 is a file path, %2 is the error"
+msgid ""
+"Could not load %1: %2\n"
+"The file will not be overwritten, and changes to the menu or settings will "
+"not be saved. Fix the file and restart Kumi, or import a JSON backup."
+msgstr ""
+
+#: src/kumi/main.py:560
+msgctxt "@info:status"
+msgid ""
+"Not saved: the existing configuration file could not be loaded and has been "
+"left unchanged."
+msgstr ""
+
+#: src/kumi/main.py:572
+msgctxt "@info:status %1 is the error"
+msgid "Could not save configuration: %1"
+msgstr ""
+
+#: src/kumi/main.py:622
+msgctxt "@info:status %1 is the error"
+msgid "Could not save recent items: %1"
+msgstr ""
+
+#: src/kumi/main.py:629
+msgctxt "@info:status %1 is the error"
+msgid "(could not remove temporary file: %1)"
+msgstr ""
+
+#: src/kumi/main.py:667
+msgctxt "@info:status %1 is a key combination"
+msgid "Shortcut modifier updated to: %1"
+msgstr ""
+
+#: src/kumi/main.py:686
+msgctxt "@info:status"
+msgid "Command preview shown."
+msgstr ""
+
+#: src/kumi/main.py:688
+msgctxt "@info:status"
+msgid "Command preview hidden."
+msgstr ""
+
+#: src/kumi/main.py:707
+msgctxt "@info:status"
+msgid "Global argument prompt enabled."
+msgstr ""
+
+#: src/kumi/main.py:710
+msgctxt "@info:status"
+msgid "Global argument prompt disabled."
+msgstr ""
+
+#: src/kumi/main.py:730
+msgctxt "@info:status"
+msgid "Execution output window enabled."
+msgstr ""
+
+#: src/kumi/main.py:733
+msgctxt "@info:status"
+msgid "Execution output window disabled."
+msgstr ""
+
+#: src/kumi/main.py:788
+msgctxt "@label section without a title"
+msgid "General"
+msgstr ""
+
+#: src/kumi/main.py:793
+msgctxt "@label commands not found in any section"
+msgid "Other / Unknown"
+msgstr ""
+
+#: src/kumi/main.py:843
+msgctxt "@info:status"
+msgid "Execution statistics successfully reset."
+msgstr ""
+
+#: src/kumi/main.py:875
+msgctxt "@info:status"
+msgid ""
+"Export error: choose another file to avoid overwriting the invalid "
+"configuration."
+msgstr ""
+
+#: src/kumi/main.py:887
+msgctxt "@info:status %1 is a file name"
+msgid "Backup exported to: %1"
+msgstr ""
+
+#: src/kumi/main.py:893
+msgctxt "@info:status %1 is the error"
+msgid "Export error: %1"
+msgstr ""
+
+#: src/kumi/main.py:915
+msgctxt "@info:status"
+msgid "Invalid file structure."
+msgstr ""
+
+#: src/kumi/main.py:940
+msgctxt "@info:status %1 is a file name"
+msgid "Backup imported: %1"
+msgstr ""
+
+#: src/kumi/main.py:944
+msgctxt "@info:status %1 and %2 are file names"
+msgid "Backup imported: %1. Invalid file preserved as %2"
+msgstr ""
+
+#: src/kumi/main.py:952
+msgctxt "@info:status %1 is the error"
+msgid "Import error: %1"
+msgstr ""
+
+#: src/kumi/main.py:997
+msgctxt "@info %1 is a field name"
+msgid "%1 is missing"
+msgstr ""
+
+#: src/kumi/main.py:1003
+msgctxt "@info:status %1 is the error"
+msgid "Invalid configuration: %1"
+msgstr ""
+
+#: src/kumi/main.py:1034
+msgctxt "@info:status"
+msgid "Recent item not found."
+msgstr ""
+
+#: src/kumi/main.py:1050
+msgctxt "@label item without a name"
+msgid "Unknown"
+msgstr ""
+
+#: src/kumi/main.qml:108 src/kumi/main.qml:161 src/kumi/main.qml:298
+msgctxt "@info:progress %1 is an item name"
+msgid "Executing: %1"
+msgstr ""
+
+#: src/kumi/main.qml:123
+msgctxt "@title:window"
+msgid "Configuration Not Loaded"
+msgstr ""
+
+#: src/kumi/main.qml:177
+msgctxt "@title:window"
+msgid "Select System Icon"
+msgstr ""
+
+#: src/kumi/main.qml:191
+msgctxt "@info:placeholder"
+msgid "Search icon…"
+msgstr ""
+
+#: src/kumi/main.qml:247
+msgctxt "@title:window"
+msgid "Export Backup Configuration"
+msgstr ""
+
+#: src/kumi/main.qml:250 src/kumi/main.qml:258
+msgctxt "@item:inlistbox file type"
+msgid "JSON Files (*.json)"
+msgstr ""
+
+#: src/kumi/main.qml:256
+msgctxt "@title:window"
+msgid "Import Backup Configuration"
+msgstr ""
+
+#: src/kumi/main.qml:272
+msgctxt "@title:window"
+msgid "Execution Parameters"
+msgstr ""
+
+#: src/kumi/main.qml:314
+msgctxt "@label %1 is an item name"
+msgid "Configure arguments for: %1"
+msgstr ""
+
+#: src/kumi/main.qml:321
+msgctxt "@label %1 is a shell command"
+msgid "Base command: %1"
+msgstr ""
+
+#: src/kumi/main.qml:329
+msgctxt "@label:listbox"
+msgid "Custom arguments:"
+msgstr ""
+
+#: src/kumi/main.qml:349
+msgctxt "@info:status %1 is an item name"
+msgid "Launched: %1"
+msgstr ""
+
+#: src/kumi/main.qml:361
+msgctxt "@info:status %1 is the running command, %2 the exit code"
+msgid "%1 (Failed with exit code %2)"
+msgstr ""
+
+#: src/kumi/main.qml:366
+msgctxt "@info:status %1 is the running command"
+msgid "%1 (Completed successfully)"
+msgstr ""
+
+#: src/kumi/main.qml:367
+msgctxt "@info:status"
+msgid "Command completed successfully"
+msgstr ""
+
+#: src/kumi/main.qml:377
+msgctxt "@title:window"
+msgid "Save Console Output"
+msgstr ""
+
+#: src/kumi/main.qml:379
+msgctxt "@item:inlistbox file type"
+msgid "Text Files (*.txt)"
+msgstr ""
+
+#: src/kumi/main.qml:386
+msgctxt "@title:window"
+msgid "Live Process Output (STDOUT & STDERR)"
+msgstr ""
+
+#: src/kumi/main.qml:400
+msgctxt "@action:button"
+msgid "Abort"
+msgstr ""
+
+#: src/kumi/main.qml:400
+msgctxt "@action:button"
+msgid "Close"
+msgstr ""
+
+#: src/kumi/main.qml:427
+msgctxt "@info:progress"
+msgid "Executing command…"
+msgstr ""
+
+#: src/kumi/main.qml:434
+msgctxt "@action:button"
+msgid "Save Log"
+msgstr ""
+
+#: src/kumi/main.qml:464
+msgctxt "@title"
+msgid "Options"
+msgstr ""
+
+#: src/kumi/main.qml:476 src/kumi/main.qml:486 src/kumi/main.qml:556
+msgctxt "@title:tab"
+msgid "Recent"
+msgstr ""
+
+#: src/kumi/main.qml:536
+msgctxt "@title:tab"
+msgid "Settings"
+msgstr ""
+
+#: src/kumi/main.qml:573
+msgctxt "@title"
+msgid "Settings & Configuration"
+msgstr ""
+
+#: src/kumi/main.qml:587
+msgctxt "@title:group"
+msgid "Menu Management & Insights"
+msgstr ""
+
+#: src/kumi/main.qml:596
+msgctxt "@action:button"
+msgid "Open Menu Editor"
+msgstr ""
+
+#: src/kumi/main.qml:613
+msgctxt "@action:button"
+msgid "View Analytics"
+msgstr ""
+
+#: src/kumi/main.qml:635
+msgctxt "@title:group"
+msgid "Execution & Display Options"
+msgstr ""
+
+#: src/kumi/main.qml:648
+msgctxt "@option:check"
+msgid "Always prompt for arguments before running"
+msgstr ""
+
+#: src/kumi/main.qml:652
+msgctxt "@info"
+msgid ""
+"Force the argument input dialog on every command (when off, only items with "
+"“Ask Args” enabled in the editor will prompt)."
+msgstr ""
+
+#: src/kumi/main.qml:680
+msgctxt "@option:check"
+msgid "Show shell command under item title"
+msgstr ""
+
+#: src/kumi/main.qml:684
+msgctxt "@info"
+msgid ""
+"Display the raw executable command string inside launcher cards (disabled by "
+"default)."
+msgstr ""
+
+#: src/kumi/main.qml:710
+msgctxt "@title:group"
+msgid "Configuration Backup & Restore"
+msgstr ""
+
+#: src/kumi/main.qml:715
+msgctxt "@info"
+msgid ""
+"Export your current menu layout and shortcut settings to a JSON file, or "
+"restore from a previous backup:"
+msgstr ""
+
+#: src/kumi/main.qml:727
+msgctxt "@action:button"
+msgid "Export JSON Backup"
+msgstr ""
+
+#: src/kumi/main.qml:735
+msgctxt "@action:button"
+msgid "Import JSON Backup"
+msgstr ""
+
+#: src/kumi/main.qml:752
+msgctxt "@title:group"
+msgid "Global Shortcut Modifier (1 to 9):"
+msgstr ""
+
+#: src/kumi/main.qml:757
+msgctxt "@info"
+msgid "Select modifier keys to avoid desktop environment key collisions:"
+msgstr ""
+
+#: src/kumi/main.qml:792
+msgctxt "@title"
+msgid "Execution Statistics & Frequency"
+msgstr ""
+
+#: src/kumi/main.qml:795
+msgctxt "@item:inlistbox all paths"
+msgid "All"
+msgstr ""
+
+#: src/kumi/main.qml:821 src/kumi/main.qml:1182
+msgctxt "@action:button"
+msgid "Back to Settings"
+msgstr ""
+
+#: src/kumi/main.qml:832
+msgctxt "@label:listbox"
+msgid "Filter by path:"
+msgstr ""
+
+#: src/kumi/main.qml:845
+msgctxt "@action:button"
+msgid "Reset Statistics"
+msgstr ""
+
+#: src/kumi/main.qml:902 src/kumi/main.qml:1927
+msgctxt "@label %1 is a menu path"
+msgid "Path: %1"
+msgstr ""
+
+#: src/kumi/main.qml:919
+msgctxt "@label not available"
+msgid "N/A"
+msgstr ""
+
+#: src/kumi/main.qml:919
+msgctxt "@label %1 is a date and time"
+msgid "Last executed: %1"
+msgstr ""
+
+#: src/kumi/main.qml:930
+msgctxt "@label"
+msgid "%1 execution"
+msgid_plural "%1 executions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/kumi/main.qml:971
+msgctxt "@title"
+msgid "Visual Menu Editor"
+msgstr ""
+
+#: src/kumi/main.qml:1013 src/kumi/main.qml:1446
+msgctxt "@label"
+msgid "No Section Selected"
+msgstr ""
+
+#: src/kumi/main.qml:1020
+msgctxt "@info:status"
+msgid "Configuration saved successfully"
+msgstr ""
+
+#: src/kumi/main.qml:1101 src/kumi/main.qml:1278
+msgctxt "@item default name"
+msgid "New Section"
+msgstr ""
+
+#: src/kumi/main.qml:1109 src/kumi/main.qml:1485
+msgctxt "@item default name"
+msgid "New Command"
+msgstr ""
+
+#: src/kumi/main.qml:1110 src/kumi/main.qml:1486
+msgctxt "@item default description"
+msgid "Description"
+msgstr ""
+
+#: src/kumi/main.qml:1135 src/kumi/main.qml:1465
+msgctxt "@item default name"
+msgid "New Submenu"
+msgstr ""
+
+#: src/kumi/main.qml:1195
+msgctxt "@label"
+msgid "Main Sections (Root)"
+msgstr ""
+
+#: src/kumi/main.qml:1196
+msgctxt "@label %1 is a submenu name"
+msgid "Submenu: %1"
+msgstr ""
+
+#: src/kumi/main.qml:1203
+msgctxt "@action:button"
+msgid "Save All Changes"
+msgstr ""
+
+#: src/kumi/main.qml:1253 src/kumi/main.qml:1863
+msgctxt "@action:button"
+msgid "Back"
+msgstr ""
+
+#: src/kumi/main.qml:1264
+msgctxt "@title:group"
+msgid "Main Sections"
+msgstr ""
+
+#: src/kumi/main.qml:1265
+msgctxt "@label %1 is a submenu name"
+msgid "Current: %1"
+msgstr ""
+
+#: src/kumi/main.qml:1272
+msgctxt "@action:button"
+msgid "Add Section"
+msgstr ""
+
+#: src/kumi/main.qml:1415
+msgctxt "@info"
+msgid ""
+"Editing submenu contents.\n"
+"Use “Back” to return to the parent level."
+msgstr ""
+
+#: src/kumi/main.qml:1448
+msgctxt "@title:group %1 is a section name"
+msgid "Items in: %1"
+msgstr ""
+
+#: src/kumi/main.qml:1449
+msgctxt "@title:group %1 is a submenu name"
+msgid "Items in Submenu: %1"
+msgstr ""
+
+#: src/kumi/main.qml:1457
+msgctxt "@action:button"
+msgid "Add Submenu"
+msgstr ""
+
+#: src/kumi/main.qml:1477
+msgctxt "@action:button"
+msgid "Add Item"
+msgstr ""
+
+#: src/kumi/main.qml:1530
+msgctxt "@info:placeholder"
+msgid "Label"
+msgstr ""
+
+#: src/kumi/main.qml:1569
+msgctxt "@info:placeholder"
+msgid "Shell Command"
+msgstr ""
+
+#: src/kumi/main.qml:1596
+msgctxt "@info:placeholder"
+msgid "Default Arguments"
+msgstr ""
+
+#: src/kumi/main.qml:1623
+msgctxt "@action:button open a submenu"
+msgid "Enter"
+msgstr ""
+
+#: src/kumi/main.qml:1640
+msgctxt "@option:check"
+msgid "Notify"
+msgstr ""
+
+#: src/kumi/main.qml:1655
+msgctxt "@option:check"
+msgid "Ask Args"
+msgstr ""
+
+#: src/kumi/main.qml:1667
+msgctxt "@option:check"
+msgid "Show Output"
+msgstr ""
+
+#: src/kumi/main.qml:1679
+msgctxt "@option:check"
+msgid "Run Detached"
+msgstr ""
+
+#: src/kumi/main.qml:1697
+msgctxt "@item:inlistbox"
+msgid "No shortcut"
+msgstr ""
+
+#: src/kumi/main.qml:1699
+msgctxt "@item:inlistbox %1 is a number from 1 to 9"
+msgid "Shortcut %1"
+msgstr ""
+
+#: src/kumi/main.qml:1792
+msgctxt "@info:placeholder"
+msgid "Search…"
+msgstr ""
+
+#: src/kumi/main.qml:1829
+msgctxt "@action:button"
+msgid "Go Back"
+msgstr ""
+
+#: src/kumi/main.qml:1854
+msgctxt "@label item type"
+msgid "Submenu"
+msgstr ""
+
+#: src/kumi/main.qml:1863
+msgctxt "@action:button"
+msgid "Open"
+msgstr ""
+
+#: src/kumi/main.qml:1863 src/kumi/main.qml:1938
+msgctxt "@action:button"
+msgid "Run"
+msgstr ""
+
+#: src/kumi/main.qml:1872
+msgctxt "@action:button"
+msgid "Remove from Recent"
+msgstr ""
+
+#: src/kumi/main.qml:1874
+msgctxt "@info:tooltip"
+msgid "Remove from Recent"
+msgstr ""
