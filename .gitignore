@@ -1,5 +1,8 @@
 .*
 !/.gitignore
+!/.vscode/
+/.vscode/*
+!/.vscode/python.env
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -12,3 +15,6 @@ dist/
 .directory
 .mymenu
 .kumi-pix-symbolic.svg
+
+# Shared VS Code settings for running the tests.
+!/.vscode/settings.json

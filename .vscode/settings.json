@@ -1,0 +1,16 @@
+{
+    "python.testing.unittestEnabled": true,
+    "python.testing.pytestEnabled": false,
+    "python.testing.cwd": "${workspaceFolder}",
+    "python.testing.unittestArgs": [
+        "-v",
+        "-s",
+        "./tests",
+        "-p",
+        "test_*.py"
+    ],
+    "python.envFile": "${workspaceFolder}/.vscode/python.env",
+    "python.analysis.extraPaths": [
+        "src"
+    ]
+}
