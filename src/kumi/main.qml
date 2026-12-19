@@ -387,8 +387,8 @@ Kirigami.ApplicationWindow {
         modal: true
         closePolicy: processRunner.running ? Popup.NoAutoClose
                                            : Popup.CloseOnPressOutside | Popup.CloseOnEscape
-        width: Math.min(root.width * 0.8, 700)
-        height: Math.min(root.height * 0.8, 500)
+        width: root.width * 0.9
+        height: root.height * 0.85
         x: (root.width - width) / 2
         y: (root.height - height) / 2
 
@@ -442,13 +442,15 @@ Kirigami.ApplicationWindow {
             ScrollView {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                ScrollBar.horizontal.policy: ScrollBar.AsNeeded
+                ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
                 TextArea {
                     id: terminalOutput
                     readOnly: true
                     font.family: "Monospace"
                     font.pointSize: 10
-                    wrapMode: TextArea.Wrap
+                    wrapMode: TextArea.NoWrap
                     selectByMouse: true
                     background: Rectangle {
                         color: Kirigami.Theme.backgroundColor
