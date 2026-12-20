@@ -1,17 +1,31 @@
-"""Stop a command together with the processes it started.
+"""Start commands supervised or independently of Kumi, and stop them.
 
 Each supervised command runs as the leader of its own session, so its
 descendants can be found even if they create other process groups.
+Detached commands are kept apart from Kumi, so they outlive it.
 """
 
+import functools
 import os
 import shutil
 import signal
+import stat
+import subprocess
 from pathlib import Path
 from typing import List, Tuple
 
 _PROC = Path("/proc")
 _MAX_SCANS = 10
+# Pass the command to Bash unchanged: systemd-run would otherwise expand
+# "$" itself.
+_SCOPE_OPTIONS = [
+    "--user",
+    "--scope",
+    "--quiet",
+    "--collect",
+    "--slice=app.slice",
+    "--expand-environment=no",
+]
 
 
 def session_command(program: str, args: List[str]) -> Tuple[str, List[str]]:
@@ -24,6 +38,56 @@ def session_command(program: str, args: List[str]) -> Tuple[str, List[str]]:
     if setsid is None:
         return program, args
     return setsid, [program, *args]
+
+
+@functools.cache
+def _systemd_run() -> str | None:
+    """Return ``systemd-run`` if it can start user scopes, checked once.
+
+    This needs systemd 254 or later and a running user service manager.
+    """
+    program = shutil.which("systemd-run")
+    if program is None:
+        return None
+    try:
+        probe = subprocess.run(
+            [program, *_SCOPE_OPTIONS, "--", "true"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return program if probe.returncode == 0 else None
+
+
+def detached_command(program: str, args: List[str]) -> Tuple[str, List[str]]:
+    """Return how to start ``program`` so that it outlives Kumi.
+
+    Run it in its own scope of the user's service manager. Otherwise it
+    would stay in Kumi's unit, which stops all its processes when it stops.
+    Without a usable ``systemd-run``, return the command unchanged.
+    """
+    systemd_run = _systemd_run()
+    if systemd_run is None:
+        return program, args
+    return systemd_run, [*_SCOPE_OPTIONS, "--", program, *args]
+
+
+def outlives_caller(fd: int) -> bool:
+    """Return whether output to ``fd`` can continue after Kumi exits.
+
+    A terminal or pipe usually closes with Kumi, and writing to it then
+    fails or stops the writer. Files, sockets such as the journal's, and
+    devices remain usable.
+    """
+    try:
+        mode = os.fstat(fd).st_mode
+    except OSError:
+        return False
+    return not (os.isatty(fd) or stat.S_ISFIFO(mode))
 
 
 def _session_members(session_id: int) -> List[int]:

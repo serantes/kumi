@@ -67,6 +67,11 @@ return to the parent level. Submenus can contain items and other submenus.
   completion or collecting its output. Kumi shows **Launched** when the shell
   starts, or an error if it cannot start it. This does not mean that the
   command succeeded. A running supervised command's output is not affected.
+  The command keeps running when Kumi closes or runs other commands. With
+  systemd 254 or later, it runs in a unit of its own, so stopping Kumi's unit
+  does not stop it either. Its output goes where Kumi's goes, such as the
+  journal, unless that is a terminal or pipe that would close with Kumi; then
+  it is discarded.
 - **Shortcut 1** through **Shortcut 9**: assign a keyboard shortcut to the
   item. Choose **No shortcut** to remove the assignment. Changes take effect
   when you save the menu. Give each number to only one item.

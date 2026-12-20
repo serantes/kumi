@@ -366,15 +366,15 @@ class ProcessDialogTests(unittest.TestCase):
         errors = []
         self.runner.detachedLaunched.connect(launched.append)
         self.runner.notificationError.connect(errors.append)
-        for started in (True, False):
-            with patch.object(
-                QProcess, "startDetached", return_value=(started, 0)
+        missing = str(Path(self.temp_dir.name) / "missing")
+        for name, program in (("started", "/bin/bash"), ("failed", missing)):
+            with patch(
+                "kumi.main.detached_command",
+                side_effect=lambda _, args, program=program: (program, args),
             ):
-                self.runner.start_command_with_args(
-                    str(started), "true", "", True
-                )
-        self.assertEqual(launched, ["True"])
-        self.assertEqual(errors, ["Could not launch: False"])
+                self.runner.start_command_with_args(name, "true", "", True)
+        self.assertEqual(launched, ["started"])
+        self.assertEqual(errors, ["Could not launch: failed"])
 
     def test_shortcut_is_assigned_to_the_selected_action(self):
         """Store the chosen shortcut in the action that owns the selector."""
@@ -513,24 +513,13 @@ class ProcessDialogTests(unittest.TestCase):
 
     def test_escape_available_while_detached_process_runs(self):
         """Allow Escape while an independently launched process runs."""
-        results = []
-        start_detached = QProcess.startDetached
-
-        def capture_start(*args):
-            """Record the detached process result for verification."""
-            result = start_detached(*args)
-            results.append(result)
-            return result
-
+        pid_file = Path(self.temp_dir.name) / "pid"
+        self.runner.start_command_with_args(
+            "test", f"echo $$ > {pid_file}; exec sleep 1", "", True
+        )
+        self.wait_until(lambda: pid_file.exists() and pid_file.read_text())
+        pid = int(pid_file.read_text())
         try:
-            with patch.object(
-                QProcess, "startDetached", side_effect=capture_start
-            ):
-                self.runner.start_command_with_args(
-                    "test", "exec sleep 1", "", True
-                )
-            started, pid = results[0]
-            self.assertTrue(started)
             os.kill(pid, 0)
             self.assertFalse(self.runner.running)
             self.window.requestActivate()
@@ -540,6 +529,20 @@ class ProcessDialogTests(unittest.TestCase):
             os.kill(pid, 0)
         finally:
             QTest.qWait(1100)
+
+    def test_detached_launch_keeps_no_stream_that_closes_with_kumi(self):
+        """Give a detached command no terminal or pipe shared with Kumi."""
+        fds_file = Path(self.temp_dir.name) / "fds"
+        command = (
+            "readlink /proc/$$/fd/0 /proc/$$/fd/1 /proc/$$/fd/2 "
+            f"> {fds_file}.tmp; mv {fds_file}.tmp {fds_file}"
+        )
+        with patch("kumi.main.outlives_caller", return_value=False):
+            self.runner.start_command_with_args("streams", command, "", True)
+        self.wait_until(fds_file.exists)
+        self.assertEqual(
+            fds_file.read_text().split(), [os.devnull] * 3
+        )
 
     def test_notify_only_for_enabled_supervised_commands(self):
         """Notify only when requested for supervised commands."""

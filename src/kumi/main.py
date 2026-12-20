@@ -32,7 +32,12 @@ from PySide6.QtQml import QQmlApplicationEngine
 
 from kumi import __version__
 from kumi.i18n import i18nc, setup_qml_context, use_source_catalogs
-from kumi.processes import kill_session, session_command
+from kumi.processes import (
+    detached_command,
+    kill_session,
+    outlives_caller,
+    session_command,
+)
 
 
 def _clean_old_temp_logs() -> None:
@@ -58,7 +63,8 @@ def _clean_old_temp_logs() -> None:
 class ProcessRunner(QObject):
     """Run one supervised command and dispatch desktop notifications.
 
-    Detached commands are launched independently and are not supervised.
+    Detached commands are launched independently, are not supervised and
+    keep running after Kumi exits.
     """
 
     outputReceived = Signal(str)
@@ -112,19 +118,26 @@ class ProcessRunner(QObject):
         The command text is passed unchanged, so only Bash expands paths and
         variables, following its quoting rules.
 
-        ``detached`` launches without supervision; ``notify`` requests a
-        completion notification for supervised commands. Starting another
-        supervised command stops the current one.
+        ``detached`` launches without supervision, so the command outlives
+        Kumi; ``notify`` requests a completion notification for supervised
+        commands. Starting another supervised command stops the current one.
         """
         raw_command = f"{base_command} {extra_args}".strip()
         if not raw_command:
             return
 
         if detached:
-            started, _ = QProcess.startDetached(
-                "/bin/bash", ["-c", raw_command]
-            )
-            if started:
+            program, args = detached_command("/bin/bash", ["-c", raw_command])
+            launcher = QProcess()
+            launcher.setProgram(program)
+            launcher.setArguments(args)
+            # Keep no stream that may close with Kumi.
+            launcher.setStandardInputFile(QProcess.nullDevice())
+            if not outlives_caller(1):
+                launcher.setStandardOutputFile(QProcess.nullDevice())
+            if not outlives_caller(2):
+                launcher.setStandardErrorFile(QProcess.nullDevice())
+            if launcher.startDetached():
                 self.detachedLaunched.emit(name)
             else:
                 self.notificationError.emit(
